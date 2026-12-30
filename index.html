@@ -271,6 +271,79 @@ input:focus,textarea:focus,.import-dialog select:focus{border-color:#ce1c4b88;bo
 @media(max-width:840px){.mainhead{margin:24px 2px 16px}.header{padding:0 12px;border-radius:0 0 14px 14px}}
 @media(prefers-reduced-motion:reduce){.phone-art,.dot{animation:none}}
 
+
+/* ===== Burgundy iPhone 18 Pro prize + Cleansol red/white/black sheet ===== */
+/* Prize visual: deep burgundy stage */
+.prize-visual{background:
+ radial-gradient(ellipse 72% 46% at 50% 90%,#a8123c66,transparent 70%),
+ radial-gradient(ellipse 95% 72% at 50% 12%,#7a1f3d73,transparent 65%),
+ linear-gradient(165deg,#2b101d,#170d16 58%,#0f0c12)}
+.prize-chip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;white-space:nowrap;
+ padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+ color:#ffe3ec;background:linear-gradient(120deg,#3d0a18e6,#7a102ee6);border:1px solid #f46e8a66;
+ box-shadow:0 8px 22px #00000080,inset 0 1px 0 #ffffff33;backdrop-filter:blur(4px)}
+/* Phone body: burgundy metallic frame, back view */
+.phone-art{container-type:inline-size;padding:3.5%;border-radius:15%/8%;
+ background:linear-gradient(130deg,#c96a84 0,#7a1f36 14%,#4a0e20 34%,#8c2742 52%,#38091a 72%,#a13a55 92%,#5c1228 100%);
+ border:1px solid #d98aa0;
+ box-shadow:0 28px 46px #000000b3,0 0 0 1px #2b0512,0 0 46px #ce1c4b59,inset 0 1px 1px #ffd9e4aa,inset 0 -2px 4px #1c030d}
+.phone-back{position:relative;height:100%;border-radius:12%/6.5%;overflow:hidden;
+ background:
+  linear-gradient(118deg,#ffffff2e 0,transparent 26%,transparent 62%,#ffffff14 82%,transparent 100%),
+  radial-gradient(ellipse 120% 60% at 78% 0%,#b23a5c66,transparent 60%),
+  radial-gradient(ellipse 110% 55% at 8% 100%,#2b0512aa,transparent 62%),
+  linear-gradient(155deg,#8c2742 0,#64152c 34%,#4a0e20 62%,#701a33 100%);
+ border:1px solid #2b0512;box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 14px 26px #ffffff14,inset 0 -18px 30px #1c030d99}
+/* Triple-camera Pro module */
+.camera-module{position:absolute;top:5%;left:7%;width:52%;aspect-ratio:1;border-radius:26%;
+ background:linear-gradient(145deg,#9c3350,#5c1228 58%,#701a33);
+ border:1px solid #d98aa055;
+ box-shadow:0 6px 16px #1c030d99,inset 0 1px 1px #ffd9e466,inset 0 -6px 12px #2b051280}
+.camera-module .lens{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 38% 34%,#9fd4ff 0 7%,#2c4a72 16%,#0a1220 42%,#05070d 68%);
+ border:2px solid #c9a3ae;box-shadow:0 3px 8px #000000b3,inset 0 0 0 3px #1c030d,inset 0 0 10px #7ea6ff55}
+.camera-module .lens:after{content:"";position:absolute;inset:26%;border-radius:50%;
+ background:radial-gradient(circle at 36% 32%,#cfeaff 0 12%,#31598c 34%,#060a14 78%);box-shadow:inset 0 0 6px #000}
+.camera-module .lens-a{top:7%;left:8%}
+.camera-module .lens-b{bottom:7%;left:8%}
+.camera-module .lens-c{top:31%;right:7%}
+.camera-module .flash{position:absolute;top:10%;right:12%;width:15%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 42% 38%,#fffbe8,#f4d98c 55%,#b98c3a);border:1px solid #e8cf96;box-shadow:0 0 10px #f4d98c88}
+.camera-module .lidar{position:absolute;bottom:11%;right:14%;width:13%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 40% 35%,#5a2a3a,#16040c 72%);border:1px solid #d98aa044}
+/* Subtle centre mark + model label */
+.phone-mark{position:absolute;left:50%;top:47%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ border:2px solid #f3c3d155;box-shadow:inset 0 0 14px #ffffff1a,0 0 18px #ce1c4b33;
+ background:radial-gradient(circle at 36% 30%,#ffffff26,transparent 55%),linear-gradient(145deg,#8c274266,#38091a66)}
+.phone-mark:after{content:"";position:absolute;inset:30%;border-radius:50%;background:linear-gradient(145deg,#ffd9e4,#c96a84);opacity:.85}
+.phone-model{position:absolute;left:0;right:0;bottom:11%;text-align:center;color:#ffe9f0;
+ font-size:11.5cqw;font-weight:850;letter-spacing:.01em;text-shadow:0 2px 10px #1c030dcc;white-space:nowrap}
+.phone-color{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;color:#f0b9c9;
+ font-size:7.5cqw;font-weight:800;letter-spacing:.34em;text-indent:.34em;text-shadow:0 1px 6px #1c030d}
+/* Excel-sheet backdrop: Cleansol red / white / black, professional */
+#sheetBackdrop{background:#f6f4f5;color:#1a1a1e}
+#sheetBackdrop .sheet-head{background:linear-gradient(92deg,#0d0d10 0,#2b0a14 46%,#8c1030 78%,#ce1c4b 100%);
+ color:#fff;padding:13px 20px;font-size:16px;letter-spacing:.2px;border-bottom:3px solid #ce1c4b;
+ box-shadow:0 4px 18px rgba(20,4,10,.28)}
+#sheetBackdrop .sheet-head small{font-weight:700;color:#ffd3df;background:#ffffff1a;border:1px solid #ffffff33;
+ padding:4px 11px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+#sheetBackdrop table{background:#fff}
+#sheetBackdrop th{background:#141417;color:#fff;font-weight:750;border-right:1px solid #2c2c31;
+ border-bottom:3px solid #ce1c4b;padding:10px 12px;letter-spacing:.02em}
+#sheetBackdrop td{background:#fff;color:#232328;border-right:1px solid #f0e9ec;border-bottom:1px solid #eee5e9}
+#sheetBackdrop td:first-child{background:#faf6f7;color:#9a8a90;text-align:center;font-weight:700;width:52px}
+#sheetBackdrop tr.dim td{filter:blur(4px);opacity:.5}
+#sheetBackdrop tr.sheet-winner td{background:linear-gradient(90deg,#ffe3ec,#fff0f3 55%,#ffe9ef);color:#3d0a18;
+ font-weight:800;font-size:15px;padding-top:11px;padding-bottom:11px;
+ border-top:3px solid #ce1c4b;border-bottom:3px solid #ce1c4b;filter:none;opacity:1;
+ animation:winnerRowPulse 1.15s ease-in-out infinite}
+#sheetBackdrop tr.sheet-winner td:first-child{background:#ce1c4b;color:#fff;border-left:3px solid #ce1c4b}
+#sheetBackdrop tr.sheet-winner td:last-child{border-right:3px solid #ce1c4b}
+@keyframes winnerRowPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(206,28,75,0)}50%{box-shadow:inset 0 0 20px 2px rgba(206,28,75,.30)}}
+/* Main participants table winner row: rose instead of yellow */
+.participant-table tr.winner-row td{background:#ffe9ef;color:#5c1228;font-weight:700}
+@media(prefers-reduced-motion:reduce){#sheetBackdrop tr.sheet-winner td{animation:none}}
+
 </style>
 </head>
 <body>
@@ -278,7 +351,7 @@ input:focus,textarea:focus,.import-dialog select:focus{border-color:#ce1c4b88;bo
 <header class="header"><div class="brand"><div class="logo" id="brandLogo" aria-hidden="true"><img src="cleansol-logo.png" alt=""></div><div><div class="brand-title" id="brandName">Cleansol</div><div class="brand-sub">Official lucky draw</div></div></div><div class="head-actions"><button class="ghost edit-control" id="brandingBtn">Customize branding</button><button id="presentBtn">⛶ Presentation</button></div></header>
 <section class="mainhead"><div><h1>Cleansol Lucky Draw<span style="color:var(--accent)">.</span></h1><p>Every entry. An equal chance to win.</p></div><div class="ready"><span class="dot"></span><b id="activeCount">0</b> eligible participants</div></section>
 <main class="dashboard">
-<section class="panel prize"><div class="panelhead"><h2>Grand prize</h2></div><div class="prize-visual" id="prizeVisual"><div class="phone-art"><div class="phone-screen"></div></div><span class="image-hint">Prize photo placeholder</span></div><div class="prize-label">WIN THE</div><div class="prize-name" id="prizeName">iPhone</div><p class="prize-note">One lucky participant will take home the grand prize.</p><div class="prize-tools edit-control"><button class="ghost upload" id="prizeUploadBtn">＋ Upload prize image</button><button class="ghost" id="prizeEditBtn">Edit prize details</button></div><p class="mini-info">Use your own iPhone photo to personalize the giveaway.</p></section>
+<section class="panel prize"><div class="panelhead"><h2>Grand prize</h2></div><div class="prize-visual" id="prizeVisual"><div class="phone-art" role="img" aria-label="Burgundy iPhone 18 Pro"><div class="phone-back"><div class="camera-module"><span class="lens lens-a"></span><span class="lens lens-b"></span><span class="lens lens-c"></span><span class="flash"></span><span class="lidar"></span></div><div class="phone-mark"></div><div class="phone-model">iPhone 18 Pro</div><div class="phone-color">BURGUNDY</div></div></div><span class="prize-chip">iPhone 18 Pro &middot; Burgundy</span></div><div class="prize-label">WIN THE</div><div class="prize-name" id="prizeName">iPhone 18 Pro</div><p class="prize-note">One lucky participant will take home the grand prize.</p><div class="prize-tools edit-control"><button class="ghost upload" id="prizeUploadBtn">＋ Upload prize image</button><button class="ghost" id="prizeEditBtn">Edit prize details</button></div><p class="mini-info">Use your own iPhone photo to personalize the giveaway.</p></section>
 <section class="panel wheel-panel"><div class="panelhead"><h2>Spin the wheel</h2><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">NAME AT POINTER</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex">0 entries</span></div><div class="wheel-area"><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin to draw winner</button></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
 <section class="panel entries"><div class="panelhead"><h2>Participants</h2><span class="count" id="listCount">0 entries</span></div><button class="import-launch" id="importExcelBtn" type="button"><span class="import-mark">⇧</span><span><strong>Import Excel or CSV</strong><small>Upload your participant list (.xlsx, .csv)</small></span></button><div class="tabs"><button class="active" id="singleTab" type="button">Add person</button><button id="bulkTab" type="button">Copy &amp; paste</button></div>
 <form id="singleForm"><label class="formlabel" for="nameInput">Full name</label><div class="field-row"><input id="nameInput" placeholder="e.g. Alex Morgan" maxlength="150" required><button type="submit" class="primary">Add</button></div><button type="button" class="ghost small" id="detailsBtn" style="margin-top:9px">＋ Add contact details</button><div class="optional" id="optionalFields" hidden><label><span class="formlabel">Email (optional)</span><input id="emailInput" type="email" placeholder="name@example.com" maxlength="200"></label><label><span class="formlabel">Phone (optional)</span><input id="phoneInput" type="tel" placeholder="+1 555 0123" maxlength="60"></label></div></form>
@@ -300,7 +373,7 @@ input:focus,textarea:focus,.import-dialog select:focus{border-color:#ce1c4b88;bo
 <div id="toast" class="toast" role="status" hidden></div><div class="confetti" id="confetti"></div>
 <script src="excel-import.js"></script>
 <script>
-"use strict";const $=id=>document.getElementById(id),storageKey="lets-neon-draw-v1",palette=["#ce1c4b","#fff3f6","#ec9db4","#454b5c","#efc478","#8c2043","#dce2e9","#f67096"],TAU=2*Math.PI;let state={people:[],history:[],brand:"Cleansol",prize:"iPhone",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)){state.brand="Cleansol";state.logo=""}}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
+"use strict";const $=id=>document.getElementById(id),storageKey="lets-neon-draw-v1",palette=["#ce1c4b","#fff3f6","#ec9db4","#454b5c","#efc478","#8c2043","#dce2e9","#f67096"],TAU=2*Math.PI;let state={people:[],history:[],brand:"Cleansol",prize:"iPhone 18 Pro",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)){state.brand="Cleansol";state.logo=""}}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));$("savedNote").textContent="Saved on this browser"}catch(e){$("savedNote").textContent="Storage full — changes may not survive reload";notify("Browser storage is full. Export winners before closing.")}}
 function notify(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
 function eligible(){const won=new Set(state.history.map(v=>v.id)),bad=new Set(state.ineligible||[]);return state.people.filter(p=>!won.has(p.id)&&!bad.has(p.id))}
@@ -352,7 +425,7 @@ function draw(people=eligible(),angle=rotation,force=false,now=performance.now()
 }
 function updateCountdown(remaining,force=false){const seconds=Math.max(0,Math.ceil(remaining));if(force||seconds!==lastCountdown){lastCountdown=seconds;$("hubTime").textContent=seconds+"s";$("wheelStatus").textContent="Drawing… "+seconds+"s left";$("spinBtn").textContent="Drawing winner · "+seconds+" sec"}}
 function renderDuration(){const seconds=validDuration(state.spinSeconds);$("spinDuration").value=String(seconds);$("durationValue").textContent=seconds+" sec";$("spinDuration").setAttribute("aria-valuetext",seconds+" seconds")}
-function renderBrand(){ $("brandName").textContent=state.brand;$("prizeName").textContent=state.prize;const b=$("brandLogo");b.replaceChildren();if(state.logo||state.brand.toLowerCase()==="cleansol"){const im=new Image();im.src=state.logo||"cleansol-logo.png";im.alt="";b.append(im)}else b.textContent=state.brand.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"C";const pv=$("prizeVisual");pv.replaceChildren();if(state.prizeImage){const im=new Image();im.src=state.prizeImage;im.alt=state.prize+" prize";pv.append(im)}else{const p=document.createElement("div");p.className="phone-art";const s=document.createElement("div");s.className="phone-screen";p.append(s);const t=document.createElement("span");t.className="image-hint";t.textContent="Prize photo placeholder";pv.append(p,t)}}
+function renderBrand(){ $("brandName").textContent=state.brand;$("prizeName").textContent=state.prize;const b=$("brandLogo");b.replaceChildren();if(state.logo||state.brand.toLowerCase()==="cleansol"){const im=new Image();im.src=state.logo||"cleansol-logo.png";im.alt="";b.append(im)}else b.textContent=state.brand.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"C";const pv=$("prizeVisual");pv.replaceChildren();if(state.prizeImage){const im=new Image();im.src=state.prizeImage;im.alt=state.prize+" prize";pv.append(im)}else{const p=document.createElement("div");p.className="phone-art";p.setAttribute("role","img");p.setAttribute("aria-label","Burgundy iPhone 18 Pro");p.innerHTML='<div class="phone-back"><div class="camera-module"><span class="lens lens-a"></span><span class="lens lens-b"></span><span class="lens lens-c"></span><span class="flash"></span><span class="lidar"></span></div><div class="phone-mark"></div><div class="phone-model">iPhone 18 Pro</div><div class="phone-color">BURGUNDY</div></div>';const t=document.createElement("span");t.className="prize-chip";t.textContent="iPhone 18 Pro \u00b7 Burgundy";pv.append(p,t)}}
 function renderList(){const list=$("personList"),q=$("searchInput").value.trim().toLowerCase(),won=new Set(state.history.map(v=>v.id)),bad=new Set(state.ineligible||[]);list.replaceChildren();const indexed=state.people.map((p,i)=>({p,i}));const filtered=indexed.filter(({p})=>[p.entryId,p.name,p.source].join(" ").toLowerCase().includes(q));const cell=(tr,text)=>{const td=document.createElement("td");td.textContent=text;tr.append(td);return td};
 if(!filtered.length){const tr=document.createElement("tr"),td=cell(tr,state.people.length?"No matches":"No participants yet — upload your Excel sheet.");td.colSpan=7;td.className="empty";list.append(tr);return}
 for(const {p,i} of filtered.slice(0,500)){const tr=document.createElement("tr");if(activeWinner&&p.id===activeWinner.id)tr.className="winner-row";else if(won.has(p.id)||bad.has(p.id))tr.className="excluded-row";
