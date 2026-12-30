@@ -87,6 +87,24 @@ dialog{color:var(--text);border:1px solid #3b465c;border-radius:22px;padding:25p
 .winner-details .box small{display:block;color:#d6b7c4;font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
 .winner-details .box b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:520px){.winner-details{grid-template-columns:1fr}}
+/* Winner popup over Excel-sheet backdrop */
+#sheetBackdrop{position:fixed;inset:0;z-index:35;background:#f4f6f4;color:#1c2420;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden;font-size:14px}
+#sheetBackdrop.show{opacity:1}
+#sheetBackdrop .sheet-head{background:#0b6e3c;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:800;box-shadow:0 2px 10px #0003}
+#sheetBackdrop .sheet-head small{font-weight:700;opacity:.92}
+#sheetBackdrop .sheet-scroll{position:absolute;inset:47px 0 0;overflow:hidden}
+#sheetBackdrop table{width:100%;border-collapse:collapse;background:#fff;animation:sheetScroll 1.1s cubic-bezier(.2,.8,.25,1)}
+@keyframes sheetScroll{from{transform:translateY(-46px)}to{transform:translateY(0)}}
+#sheetBackdrop th{background:#e7efe9;color:#33413a;text-align:left;padding:9px 12px;border-bottom:1px solid #cfd8d1;white-space:nowrap;font-size:13px}
+#sheetBackdrop td{padding:9px 12px;border-bottom:1px solid #e1e6e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+#sheetBackdrop tr.dim td{filter:blur(3.5px);opacity:.55}
+#sheetBackdrop tr.sheet-winner td{background:#ffe45c;color:#241a02;font-weight:800;filter:none;opacity:1;border-top:3px solid #ff1f7a;border-bottom:3px solid #ff1f7a;animation:winnerRowPulse 1.15s ease-in-out infinite}
+#sheetBackdrop tr.sheet-winner td:first-child{background:#ff1f7a;color:#fff}
+@keyframes winnerRowPulse{0%,100%{box-shadow:inset 0 0 0 0 #ff1f7a00}50%{box-shadow:inset 0 0 22px 2px #ff1f7a66}}
+.winner-dialog{position:fixed;top:63%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:50;max-height:74vh;overflow:auto}
+@keyframes winnerPop{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}60%{transform:translate(-50%,-50%) scale(1.04);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:680px){.winner-dialog{top:62%;width:94vw;padding:22px 16px}#sheetBackdrop td,#sheetBackdrop th{padding:8px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -107,6 +125,7 @@ dialog{color:var(--text);border:1px solid #3b465c;border-radius:22px;padding:25p
 <input type="file" id="logoFile" accept="image/*" hidden><input type="file" id="prizeFile" accept="image/*" hidden><input type="file" id="csvFile" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden>
 <dialog id="brandingDialog"><div class="panelhead"><h2>Customize giveaway</h2><button class="iconbtn" data-close="brandingDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Company name</span><input id="brandInput" maxlength="90"></label><div><span class="formlabel">Company logo</span><div class="field-row"><button class="primary" id="logoUploadBtn">Upload logo</button><button class="ghost" id="logoRemoveBtn">Use default</button></div><p class="helper">PNG, JPG, or WebP. Cleansol’s official logo is included by default. You can upload a different logo if needed.</p></div><label><span class="formlabel">Prize name</span><input id="prizeInput" maxlength="120"></label><div><span class="formlabel">Prize image</span><div class="field-row"><button class="primary" id="prizeUploadDialogBtn">Upload image</button><button class="ghost" id="prizeRemoveBtn">Remove</button></div></div></div><div class="dialog-actions"><button class="primary" id="saveBranding">Save changes</button></div></dialog>
 <dialog id="importDialog" class="import-dialog"><div class="panelhead"><div><h2>Import participants</h2><p class="helper" id="importFilename"></p></div><button class="iconbtn" data-close="importDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Worksheet</span><select id="sheetSelect"></select></label><label class="toggle"><input id="firstHeader" type="checkbox" checked> First row contains column headings</label><div class="import-columns"><label><span class="formlabel">ID column</span><select id="idCol"></select></label><label><span class="formlabel">Name column</span><select id="nameCol"></select></label><label><span class="formlabel">CNIC column</span><select id="cnicCol"></select></label><label><span class="formlabel">Mobile / User ID column</span><select id="phoneCol"></select></label><label><span class="formlabel">Entry Source column</span><select id="sourceCol"></select></label><label><span class="formlabel">Email (optional)</span><select id="emailCol"></select></label></div><p class="helper">Uploading a sheet replaces the current participants and resets previous winners, so nobody can win twice from the same sheet.</p><div><div class="panelhead"><h3 style="font-size:14px;margin:0">Preview</h3><span class="count" id="importCount">0 names</span></div><div class="import-preview" id="importPreview"></div></div><label class="toggle"><input id="skipDuplicates" type="checkbox" checked> Skip exact duplicate entries</label></div><div class="dialog-actions"><button class="ghost" data-close="importDialog">Cancel</button><button class="primary" id="confirmImport">Import participants</button></div></dialog><dialog id="editDialog"><div class="panelhead"><h2>Edit participant</h2><button data-close="editDialog" class="iconbtn" aria-label="Close">✕</button></div><form id="editForm" class="dialog-grid"><label><span class="formlabel">Full name</span><input id="editName" required maxlength="150"></label><label><span class="formlabel">Email</span><input id="editEmail" type="email" maxlength="200"></label><label><span class="formlabel">Phone</span><input id="editPhone" maxlength="60" type="tel"></label><button type="submit" class="primary">Save participant</button></form></dialog>
+<div id="sheetBackdrop" aria-hidden="true"><div class="sheet-head"><span>Participants</span><small>Others are hidden</small></div><div class="sheet-scroll"><table><thead><tr><th></th><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th></tr></thead><tbody id="sheetBackdropBody"></tbody></table></div></div>
 <dialog id="winnerDialog" class="winner-dialog"><div class="trophy">🏆</div><div class="winner-top">🎉 Congratulations! 🎉</div><div class="winner-top" style="letter-spacing:.5px;text-transform:none;font-size:16px">Pop! We have a winner</div><h2 id="winnerName"></h2><p id="winnerPrize"></p><div class="winner-details">
 <div class="box"><small>ID</small><b id="winnerId">—</b></div>
 <div class="box"><small>Sr No.</small><b id="winnerSr">—</b></div>
@@ -262,13 +281,16 @@ function spin(){
     $("winnerName").textContent=w.name;$("winnerPrize").textContent="Congratulations! You've won the "+w.prize+"!";
     $("winnerId").textContent=w.entryId||"—";$("winnerSr").textContent=w.srNo??"—";$("winnerCnic").textContent=maskCnic(w.cnic);$("winnerMobile").textContent=maskMobile(w.phone);$("winnerSource").textContent=w.source||"—";$("winnerRow").textContent=w.excelRow||"—";
     $("winnerRemaining").textContent=formatCount(eligible().length)+" eligible participants remaining — this winner will not come up again.";
-    const dlg=$("winnerDialog");dlg.classList.remove("pop");void dlg.offsetWidth;dlg.classList.add("pop");
-    dlg.showModal();$("againBtn").disabled=!eligible().length;celebrate()
+    showSheetBackdrop(w);const dlg=$("winnerDialog");dlg.classList.remove("pop");void dlg.offsetWidth;dlg.classList.add("pop");
+    if(!dlg.open)dlg.show();$("againBtn").disabled=!eligible().length;celebrate()
   };
   requestAnimationFrame(frame)
 }
 $("spinBtn").onclick=spin;$("hubSpin").onclick=spin;
-function closeWinner(){$("winnerDialog").close();rotation=0;render()}$("winnerClose").onclick=closeWinner;$("againBtn").onclick=()=>{closeWinner();spin()};
+
+function showSheetBackdrop(winner){const body=$("sheetBackdropBody");body.replaceChildren();const people=state.people;let idx=people.findIndex(p=>p.id===winner.id);if(idx<0)idx=0;const count=34;let start=Math.max(0,Math.min(idx-3,Math.max(0,people.length-count)));const cell=(tr,text)=>{const td=document.createElement("td");td.textContent=text;tr.append(td)};for(let i=start;i<Math.min(people.length,start+count);i++){const p=people[i],tr=document.createElement("tr");tr.className=p.id===winner.id?"sheet-winner":"dim";cell(tr,String(p.excelRow??i+2));cell(tr,String(p.srNo??i+1));cell(tr,p.entryId||"—");cell(tr,p.name);cell(tr,maskCnic(p.cnic));cell(tr,maskMobile(p.phone));cell(tr,p.source||"—");body.append(tr)}$("sheetBackdrop").classList.add("show")}
+function hideSheetBackdrop(){$("sheetBackdrop").classList.remove("show")}
+function closeWinner(){hideSheetBackdrop();const d=$("winnerDialog");if(d.open)d.close();rotation=0;render()}$("winnerClose").onclick=closeWinner;$("againBtn").onclick=()=>{closeWinner();spin()};
 $("notEligibleBtn").onclick=()=>{if(!activeWinner)return;state.history=state.history.filter(w=>w.id!==activeWinner.id);state.ineligible=[...(state.ineligible||[]),activeWinner.id];activeWinner=null;save();closeWinner();notify("Marked not eligible — excluded from further spins");if(eligible().length)spin()};$("winnerDialog").addEventListener("cancel",e=>{e.preventDefault();closeWinner()});
 function celebrate(){const c=$("confetti");c.replaceChildren();for(let i=0;i<74;i++){const x=document.createElement("i");x.style.left=Math.random()*100+"%";x.style.background=palette[i%palette.length];x.style.animationDelay=Math.random()*500+"ms";x.style.setProperty("--drift",(Math.random()-.5)*250+"px");c.append(x)}setTimeout(()=>c.replaceChildren(),3200)}
 function branding(){ $("brandInput").value=state.brand;$("prizeInput").value=state.prize;$("brandingDialog").showModal() }$("brandingBtn").onclick=branding;$("prizeEditBtn").onclick=branding;$("saveBranding").onclick=()=>{state.brand=$("brandInput").value.trim()||"Cleansol";state.prize=$("prizeInput").value.trim()||"iPhone";save();render();$("brandingDialog").close();notify("Branding updated")};
