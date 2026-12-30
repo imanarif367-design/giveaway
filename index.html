@@ -105,6 +105,31 @@ dialog{color:var(--text);border:1px solid #3b465c;border-radius:22px;padding:25p
 @keyframes winnerPop{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}60%{transform:translate(-50%,-50%) scale(1.04);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:680px){.winner-dialog{top:62%;width:94vw;padding:22px 16px}#sheetBackdrop td,#sheetBackdrop th{padding:8px;font-size:12px}}
 
+
+/* Screenshot-matched winner moment polish */
+#sheetBackdrop{background:#eef3ee}
+#sheetBackdrop .sheet-head{background:#0a6b35;padding:13px 20px;font-size:16px;letter-spacing:.2px}
+#sheetBackdrop th{background:#e3ece4;color:#43534a;font-weight:700;border-right:1px solid #d3ddd5}
+#sheetBackdrop td{border-right:1px solid #e6ebe7;background:#fff;color:#222}
+#sheetBackdrop td:first-child{background:#f0f3f0;color:#6a766e;text-align:center;font-weight:700;width:52px}
+#sheetBackdrop tr.dim td{filter:blur(4px);opacity:.5}
+#sheetBackdrop tr.sheet-winner td{background:#ffdf4d;border-top:4px solid #ff1f7a;border-bottom:4px solid #ff1f7a;font-size:15px;padding-top:11px;padding-bottom:11px}
+#sheetBackdrop tr.sheet-winner td:first-child{background:#ff1f7a;color:#fff;border-left:4px solid #ff1f7a}
+#sheetBackdrop tr.sheet-winner td:last-child{border-right:4px solid #ff1f7a}
+.winner-dialog{background:#fff8e7;color:#3b0a3f;border:3px solid #3b0a3f;border-radius:24px;box-shadow:10px 10px 0 #ff5c9e,0 30px 80px #0007;padding:30px 30px 26px}
+.winner-dialog .trophy{font-size:34px;margin-bottom:2px}
+.winner-dialog .winner-top{color:#e91e63!important;font-weight:900}
+.winner-dialog h2{color:#3b0a3f;margin:8px 0 6px}
+.winner-dialog p{color:#5a435e}
+.winner-details .box{background:#fffdf4;border:1.5px solid #ead9ae;border-radius:14px}
+.winner-details .box small{color:#8a6d8f;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700}
+.winner-details .box b{color:#3b0a3f}
+.winner-dialog .helper{color:#7a647e}
+.winner-dialog .dialog-actions{gap:10px}
+#againBtn{background:#10b3a3;border:2px solid #0a8f82;color:#fff;border-radius:999px;padding:11px 22px;font-weight:850}
+#againBtn:hover:not(:disabled){background:#0da191;border-color:#0a8f82}
+#notEligibleBtn,#winnerClose{background:#fff8e7;border:2px solid #3b0a3f;color:#3b0a3f;border-radius:999px;padding:11px 20px;font-weight:800}
+#notEligibleBtn:hover:not(:disabled),#winnerClose:hover:not(:disabled){background:#ffeef6}
 </style>
 </head>
 <body>
