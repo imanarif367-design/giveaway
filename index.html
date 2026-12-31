@@ -1011,6 +1011,12 @@ body{background:
 .confetti i.ball{width:13px;height:13px;border-radius:50%}
 .confetti i.burst{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){#revealName.show .rn-inner,#sheetBackdrop.scanning table,#sheetBackdrop.scanning .scanline{animation:none}}
+
+/* No early highlight: winner row identical to dim rows until run finishes */
+#sheetBackdrop:not(.highlighted) tr.sheet-winner td,#sheetBackdrop.scanning tr td,#sheetBackdrop.scanning tr.sheet-winner td{background:#fffdf8!important;color:#253885!important;font-weight:400!important;border-top:0!important;border-bottom:1px solid #f0e0c4!important;border-left:0!important;border-right:1px solid #f5e9d2!important;box-shadow:none!important;filter:blur(4px)!important;opacity:.5!important;animation:none!important}
+#sheetBackdrop.scanning td:first-child{background:#fffdf8!important;color:#253885!important}
+#sheetBackdrop .scanline{height:3px!important;border:0!important;border-radius:999px!important;background:rgba(37,56,133,.55)!important;box-shadow:none!important}
+#sheetBackdrop.scanning .scanline{opacity:.8!important}
 </style>
 </head>
 <body>
@@ -1212,7 +1218,7 @@ function playPopper(){if(!audioCtx)return;try{const t=audioCtx.currentTime;
  [0,.26,.52,.82].forEach((off,b)=>{const bt=t+off;
   for(let i=0;i<22;i++){const at=bt+Math.random()*.38,n=audioCtx.createBufferSource(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();n.buffer=noiseBuffer(.05);f.type="highpass";f.frequency.value=1300+Math.random()*1900;g.gain.setValueAtTime(.11*(1-i/46),at);g.gain.exponentialRampToValueAtTime(.0001,at+.05);n.connect(f).connect(g).connect(audioCtx.destination);n.start(at)}
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(230-b*18,bt);o.frequency.exponentialRampToValueAtTime(58,bt+.24);g.gain.setValueAtTime(.2,bt);g.gain.exponentialRampToValueAtTime(.0001,bt+.28);o.connect(g).connect(audioCtx.destination);o.start(bt);o.stop(bt+.3)})}catch(e){}}
-function clearReveal(){stopWheelSound();stopScanSound();revealTimers.forEach(clearTimeout);revealTimers=[];const r=$("revealName");if(r)r.classList.remove("show");const b=$("sheetBackdrop");if(b)b.classList.remove("scanning","highlighted")}
+function clearReveal(){stopWheelSound();stopScanSound();revealTimers.forEach(clearTimeout);revealTimers=[];const r=$("revealName");if(r)r.classList.remove("show");const b=$("sheetBackdrop");if(b){b.classList.remove("scanning","highlighted","show");b.querySelectorAll("tr.sheet-winner").forEach(tr=>tr.className="dim")}}
 function showWinnerCard(w){clearReveal();showSheetBackdrop(w);const dlg=$("winnerDialog");dlg.classList.remove("pop");void dlg.offsetWidth;dlg.classList.add("pop");if(!dlg.open)dlg.show();$("againBtn").disabled=!eligible().length;celebrate();playPopper();setTimeout(playJingle,140)}
 function highlightWinnerRow(){stopScanSound();const b=$("sheetBackdrop");b.classList.remove("scanning");const tr=b.querySelector('tr[data-winner="1"]');if(tr)tr.className="sheet-winner";void b.offsetWidth;b.classList.add("highlighted");playPop()}
 function revealSequence(w){clearReveal();$("revealNameText").textContent=displayName(w.name)||"Name missing";$("revealName").classList.add("show");playPop();$("revealName").onclick=()=>showWinnerCard(w);
