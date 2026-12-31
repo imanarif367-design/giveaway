@@ -1004,7 +1004,7 @@ body{background:
 #revealName .rn-name{color:#fff;font-weight:950;font-size:clamp(44px,9vw,120px);line-height:1.05;text-shadow:0 6px 40px rgba(0,0,0,.35);overflow-wrap:anywhere;max-width:94vw}
 #revealName.show .rn-inner{animation:rnPop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes rnPop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
-#sheetBackdrop .scanline{position:absolute;left:2vw;right:2vw;height:54px;top:90px;z-index:5;pointer-events:none;border:3px solid #f47b23;border-radius:10px;background:linear-gradient(90deg,rgba(244,123,35,.08),rgba(244,123,35,.28),rgba(244,123,35,.08));box-shadow:0 0 28px rgba(244,123,35,.55);opacity:0}
+#sheetBackdrop .scanline{position:absolute;left:12px;right:12px;box-sizing:border-box;max-width:calc(100% - 24px);height:54px;top:90px;z-index:5;pointer-events:none;border:3px solid #f47b23;border-radius:10px;background:linear-gradient(90deg,rgba(244,123,35,.08),rgba(244,123,35,.28),rgba(244,123,35,.08));box-shadow:0 0 28px rgba(244,123,35,.55);opacity:0}
 #sheetBackdrop.scanning .scanline{opacity:1;animation:scanMove 1.9s ease-in-out forwards}
 @keyframes scanMove{0%{top:84px}55%{top:62vh}100%{top:calc(84px + 3*44px)}}
 #sheetBackdrop.scanning table{animation:sheetRun 1.9s ease-in-out}
