@@ -771,9 +771,88 @@ dialog{padding:20px 16px;width:calc(100vw - 24px)}
  .shell.present .dashboard .wheel-panel,.shell.present .dashboard .entries{grid-column:auto!important;grid-row:auto!important;height:auto}
  .shell.present .wheel-area{width:min(92vw,520px)!important}
 }
+
+/* ===== Campaign image scheme: soft peach bg, cream cards, blue text, orange accent ===== */
+:root{color-scheme:light;--bg:#f7d9bd;--text:#253885;--muted:#7a5a3d;--border:#f0d3ae}
+body{background:radial-gradient(ellipse 90% 70% at 50% 38%,#fdf0e2 0%,#fbe3c8 45%,#f5d2ac 78%,#eec39c 100%)!important;background-attachment:fixed!important;color:#253885!important}
+.campaign-decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.campaign-decor i{position:absolute;display:block}
+.campaign-decor .ribbon{width:190px;height:26px;border-radius:50%;background:linear-gradient(90deg,transparent,#f47b23 25%,#f9a55c 55%,#e06f14 85%,transparent);opacity:.55;filter:blur(.4px)}
+.campaign-decor .ribbon.silver{background:linear-gradient(90deg,transparent,#d9c9b8 30%,#fff6ea 55%,#cbb79f 85%,transparent);opacity:.6}
+.campaign-decor .ball{border-radius:50%;box-shadow:inset -3px -4px 7px rgba(0,0,0,.22),0 4px 8px rgba(122,74,20,.25)}
+.campaign-decor .ball.blue{background:radial-gradient(circle at 32% 28%,#8fa8e8,#253885 62%,#16245c)}
+.campaign-decor .ball.gold{background:radial-gradient(circle at 32% 28%,#ffe3ae,#eda63f 58%,#b96f14)}
+.campaign-decor .ball.pearl{background:radial-gradient(circle at 32% 28%,#ffffff,#f3e2cd 60%,#cdb096)}
+.campaign-decor .star{width:22px;height:22px;background:#f0a13e;opacity:.75;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)}
+.shell{position:relative;z-index:1}
+.header{border-bottom:1px solid rgba(224,160,90,.45)!important}
+.mainhead h1{color:#253885!important}
+.mainhead p{color:#8a5a2b!important}
+.panel,.wheel-panel,.entries,.history-panel{background:linear-gradient(165deg,#fffaf1 0%,#fdf0e2 55%,#fbe7cf 100%)!important;border:1px solid #f0d3ae!important;box-shadow:0 18px 45px rgba(180,110,40,.20),inset 0 1px 0 #ffffff!important;color:#253885!important}
+.panel:before{background:linear-gradient(90deg,transparent,#f47b23,transparent)!important;height:2px!important}
+.panelhead h2,.history-head h2{color:#253885!important}
+.panelhead h2:before{background:linear-gradient(180deg,#f9a55c,#f47b23)!important;box-shadow:none!important}
+button{background:#fffaf1!important;color:#253885!important;border-color:#ecc9a0!important}
+button:hover:not(:disabled){background:#fdf0e2!important;border-color:#f47b23!important}
+.primary,.spinmain{background:linear-gradient(180deg,#f7944a,#f47b23 60%,#e06f14)!important;color:#fff!important;border-color:#e06f14!important;box-shadow:0 8px 22px rgba(244,123,35,.35)!important}
+.primary:hover:not(:disabled),.spinmain:hover:not(:disabled){background:linear-gradient(180deg,#f47b23,#d96a0d)!important;border-color:#d96a0d!important}
+.ghost{background:transparent!important;color:#253885!important;border-color:#e8c491!important}
+.danger{color:#b3540e!important}
+.wheel-status{background:#253885!important;border-color:#253885!important;color:#fdf0e2!important}
+.spin-settings{background:rgba(255,250,241,.75)!important;border:1px solid #f0d3ae!important;border-radius:14px;color:#253885!important}
+.live-entry{background:linear-gradient(90deg,#1b2a66,#253885 55%,#2e439e)!important;color:#fff!important;border:1px solid #1b2a66!important;box-shadow:0 10px 26px rgba(37,56,133,.30)!important}
+.live-label{color:#ffb066!important}
+.live-name{color:#fff!important}
+.wheel-ring{box-shadow:0 0 0 5px #fff6ea,0 0 0 7px #f0c48d,0 16px 44px rgba(180,110,40,.35)!important}
+.pointer{background:#f47b23!important}
+.import-launch{background:#fffaf1!important;border:2px dashed #f0a13e!important;color:#253885!important}
+.import-launch small{color:#8a5a2b!important}
+.import-mark{background:#f47b23!important;color:#fff!important}
+input:not([type=file]):not([type=checkbox]),textarea,select{background:#ffffff!important;color:#253885!important;border-color:#ecc9a0!important}
+input::placeholder,textarea::placeholder{color:#b08a5e!important}
+.participant-table th{background:#253885!important;color:#fdf0e2!important}
+.participant-table td{background:#fffdf8!important;color:#253885!important;border-bottom:1px solid #f3ddc0!important}
+.participant-table tr:nth-child(even) td{background:#fdf0e2!important}
+.participant-table tr.winner-row td{background:#ffe0b8!important;color:#253885!important}
+.helper,.countnote,.foot{color:#8a5a2b!important}
+.toggle,.formlabel,.list-head b{color:#253885!important}
+.divider{background:#f0d3ae!important}
+.history-card{background:#fffaf1!important;border:1px solid #f0d3ae!important;color:#253885!important;box-shadow:0 8px 20px rgba(180,110,40,.15)}
+.history-card small{color:#8a5a2b!important}
+.history-panel .helper{color:#8a5a2b!important}
+.winner-latest{background:#253885!important;border-color:#1b2a66!important;color:#fff!important}
+.winner-latest b{color:#ffb066!important}
+dialog{background:linear-gradient(165deg,#fffaf1,#fdf0e2)!important;color:#253885!important;border:1px solid #f0d3ae!important}
+dialog::backdrop{background:rgba(90,50,15,.45)!important}
+.winner-dialog{background:radial-gradient(ellipse at top,#fffaf1,#fdeeda 75%)!important;border:2px solid #f47b23!important;color:#253885!important}
+.winner-dialog .winner-top{color:#e06f14!important}
+.winner-dialog h2{color:#253885!important}
+.winner-dialog p{color:#8a5a2b!important}
+#sheetBackdrop .sheet-head{background:linear-gradient(90deg,#1b2a66,#253885)!important;color:#fdf0e2!important;border-bottom:3px solid #f47b23!important}
+#sheetBackdrop th{background:#253885!important;color:#fdf0e2!important}
+#sheetBackdrop td{background:#fffdf8!important;color:#253885!important}
+#sheetBackdrop .sheet-winner td{background:#ffe0b8!important;border-top:3px solid #f47b23!important;border-bottom:3px solid #f47b23!important}
+.toast{background:#253885!important;color:#fdf0e2!important}
+@media (max-width:760px){.campaign-decor .ribbon{width:110px;height:16px}.campaign-decor .star{width:15px;height:15px}}
 </style>
 </head>
 <body>
+<div class="campaign-decor" aria-hidden="true">
+<i class="ribbon" style="top:6%;left:-50px;transform:rotate(-18deg)"></i>
+<i class="ribbon" style="top:16%;right:-60px;transform:rotate(14deg)"></i>
+<i class="ribbon silver" style="top:52%;right:-70px;transform:rotate(-32deg)"></i>
+<i class="ribbon" style="bottom:9%;left:-60px;transform:rotate(16deg)"></i>
+<i class="ribbon" style="bottom:4%;right:4%;transform:rotate(-12deg)"></i>
+<i class="ball pearl" style="width:20px;height:20px;top:24%;left:3.5%"></i>
+<i class="ball blue" style="width:17px;height:17px;top:66%;left:2.5%"></i>
+<i class="ball gold" style="width:15px;height:15px;top:78%;left:5%"></i>
+<i class="ball gold" style="width:19px;height:19px;top:38%;right:3%"></i>
+<i class="ball pearl" style="width:16px;height:16px;top:82%;right:2.5%"></i>
+<i class="ball blue" style="width:14px;height:14px;bottom:5%;right:9%"></i>
+<i class="star" style="top:36%;left:2%"></i>
+<i class="star" style="top:60%;right:4.5%"></i>
+<i class="star" style="bottom:16%;left:6%"></i>
+</div>
 <div class="shell" id="app">
 <header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" id="brandLogo" aria-hidden="true"><img src="cleansol-logo.png" alt=""></div></div><div class="head-actions"><button id="presentBtn">⛶ Full Screen</button></div></header>
 <section class="mainhead"><div><h1>Hero Lucky Draw</h1><p>Every entry. An equal chance to win.</p></div></section>
