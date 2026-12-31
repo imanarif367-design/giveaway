@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- spin-button-label: Spin the wheel --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- spin-button-label: Spin the wheel --><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hero Lucky Draw</title>
 <meta name="description" content="Hero Lucky Draw — enter participants and run a fair random giveaway draw.">
 <style>
@@ -1023,13 +1023,13 @@ body{background:
 #sheetBackdrop{overflow:hidden!important}
 #sheetBackdrop .scanline{left:50%!important;right:auto!important;width:min(1156px,calc(96vw - 24px))!important;max-width:calc(96vw - 24px)!important;box-sizing:border-box!important;transform:translateX(-50%)}
 
-/* ===== Full mobile responsiveness: every phone, tablet, short landscape =====
-   Final cascade layer. Desktop/TV (>900px, tall) rules above are untouched.
+/* ===== Full mobile responsiveness: phones only (portrait + short landscape) =====
+   Final cascade layer. TV/desktop/tablet rules above are untouched; mobile media queries only.
    Fixes vw-sized blocks (wheel/live-entry/duration at 94vw) overflowing
    inside the padded shell, header crowding, dialog/backdrop fit. */
-html,body{overflow-x:clip;max-width:100%}
-img,canvas,svg{max-width:100%}
-@media(max-width:900px){
+@media(max-width:767px){
+ html,body{overflow-x:clip;max-width:100%}
+ img,canvas,svg{max-width:100%}
  .shell{width:100%!important;max-width:100%!important;padding:0 10px 22px!important;box-sizing:border-box}
  .header{flex-wrap:wrap!important;gap:8px 10px!important;padding:10px 0 2px!important;height:auto!important;min-height:0!important}
  .brand{flex:1 1 auto!important;min-width:0!important;gap:10px!important;flex-wrap:nowrap!important}
@@ -1098,7 +1098,7 @@ img,canvas,svg{max-width:100%}
  #sheetBackdrop td,#sheetBackdrop th{padding:8px 9px!important;font-size:12px!important}
  #sheetBackdrop th:nth-child(2),#sheetBackdrop td:nth-child(2){width:150px;min-width:150px;white-space:nowrap!important;font-size:11.5px}
  .toast{max-width:calc(100vw - 24px)!important;box-sizing:border-box;text-align:center}
- /* Full Screen on mobile/tablet: one screen, wheel sized by height too */
+ /* Full Screen on mobile: one screen, wheel sized by height too */
  .shell.present{height:100dvh!important;max-height:100dvh!important;width:100%!important;overflow:hidden!important;padding:8px 10px!important;box-sizing:border-box}
  .shell.present .header{display:none!important}
  .shell.present .mainhead{margin:2px auto 2px!important}
@@ -1135,6 +1135,7 @@ img,canvas,svg{max-width:100%}
 }
 /* Short landscape phones: wheel by height, compact headings, one screen */
 @media(max-height:500px) and (max-width:1000px){
+ html,body{overflow-x:clip;max-width:100%}
  .shell{padding:0 12px 14px!important}
  .header{padding:6px 0 0!important}
  .hero-logo{height:34px!important}
