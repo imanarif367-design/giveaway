@@ -1017,6 +1017,11 @@ body{background:
 #sheetBackdrop.scanning td:first-child{background:#fffdf8!important;color:#253885!important}
 #sheetBackdrop .scanline{height:3px!important;border:0!important;border-radius:999px!important;background:rgba(37,56,133,.55)!important;box-shadow:none!important}
 #sheetBackdrop.scanning .scanline{opacity:.8!important}
+/* Scan line clipped inside the sheet: sheet is min(1180px,96vw) centred in the
+   full-screen backdrop, so centre the line at sheet width minus 12px each side
+   instead of insetting from the viewport edges. */
+#sheetBackdrop{overflow:hidden!important}
+#sheetBackdrop .scanline{left:50%!important;right:auto!important;width:min(1156px,calc(96vw - 24px))!important;max-width:calc(96vw - 24px)!important;box-sizing:border-box!important;transform:translateX(-50%)}
 </style>
 </head>
 <body>
