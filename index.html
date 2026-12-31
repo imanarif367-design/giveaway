@@ -923,6 +923,11 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 .popper{width:48px!important;height:112px!important;opacity:.82}
 .shell.present .popper{width:4.6vh!important;height:10.5vh!important}
 @media(max-width:760px){.campaign-decor .ribbon{width:84px!important;height:11px!important}.campaign-decor .star{width:10px!important;height:10px!important}}
+
+/* ===== Full Screen cleanup: no Import/Full Screen options, no duration ===== */
+.shell.present .head-actions{display:none!important}
+.shell.present .spin-settings{display:none!important}
+.shell.present .header{min-height:0!important;height:auto!important;padding:0!important;border-bottom:none!important}
 </style>
 </head>
 <body>
@@ -1010,7 +1015,7 @@ function draw(people=eligible(),angle=rotation,force=false,now=performance.now()
   canvas.style.transform="rotate("+angle+"rad)";
   showPointer(people,angle,force,now)
 }
-function updateCountdown(remaining,force=false){const seconds=Math.max(0,Math.ceil(remaining));if(force||seconds!==lastCountdown){lastCountdown=seconds;$("hubTime").textContent=seconds+"s";$("wheelStatus").textContent="Drawing… "+seconds+"s left";$("spinBtn").textContent="Drawing winner · "+seconds+" sec"}}
+function updateCountdown(remaining,force=false){const seconds=Math.max(0,Math.ceil(remaining));if(force||seconds!==lastCountdown){lastCountdown=seconds;$("hubTime").textContent=seconds+"s";$("wheelStatus").textContent="";$("spinBtn").textContent=seconds+" sec"}}
 function renderDuration(){const seconds=validDuration(state.spinSeconds);$("spinDuration").value=String(seconds);$("durationValue").textContent=seconds+" sec";$("spinDuration").setAttribute("aria-valuetext",seconds+" seconds")}
 function renderBrand(){const _bn=$("brandName");if(_bn)_bn.textContent=state.brand}
 function renderList(){const list=$("personList"),searchEl=$("searchInput");if(!list||!searchEl)return;const q=searchEl.value.trim().toLowerCase(),won=new Set(state.history.map(v=>v.id)),bad=new Set(state.ineligible||[]);list.replaceChildren();const indexed=state.people.map((p,i)=>({p,i}));const filtered=indexed.filter(({p})=>[p.entryId,p.name,p.source].join(" ").toLowerCase().includes(q));const cell=(tr,text)=>{const td=document.createElement("td");td.textContent=text;tr.append(td);return td};
@@ -1026,12 +1031,12 @@ function render(displayEntries=eligible(),winnerSelected=false){
   
   const _ex=$("excludeWinners");if(_ex)_ex.checked=state.exclude;
   $("app").classList.toggle("spinning",spinning);
-  $("wheelStatus").textContent=spinning?"Drawing winner…":winnerSelected?"Winner selected":n?"":"Waiting for entries";
+  $("wheelStatus").textContent=spinning?"":winnerSelected?"Winner selected":n?"":"Waiting for entries";
   $("wheelHelp").textContent=spinning?"Watch the name at the pointer. Every eligible entry has an equal chance.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. Read the name at the pointer above the wheel.":"Add participants to start your giveaway.";
   $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"Winner Name";$("liveEntry").dataset.winner=String(winnerSelected);
-  $("hubLabel").textContent=spinning?"DRAWING":winnerSelected?"WINNER":"SPIN";
+  $("hubLabel").textContent=spinning?"":winnerSelected?"WINNER":"SPIN";
   $("hubTime").hidden=!spinning;
-  $("spinBtn").textContent=spinning?"Drawing winner…":"Spin the wheel";
+  $("spinBtn").textContent=spinning?(validDuration(state.spinSeconds)+" sec"):"Spin the wheel";
   for(const id of ["spinBtn","hubSpin"])$(id).disabled=spinning||winnerSelected||!n;
   for(const id of ["shuffleBtn","clearBtn"]){const _e=$(id);if(_e)_e.disabled=spinning||!state.people.length}
   for(const id of ["importExcelBtn","changeSheetBtn","excludeWinners","spinDuration"]){const _e=$(id);if(_e)_e.disabled=spinning}
