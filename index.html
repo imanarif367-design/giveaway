@@ -1050,7 +1050,7 @@ body{background:
 <script src="excel-import.js"></script>
 <script>
 "use strict";const $=id=>document.getElementById(id),storageKey="lets-neon-draw-v1",palette=["#f3e2c7","#ffffff","#c0392b","#f7ead2","#fffaf1","#a93226"],TAU=2*Math.PI;
-const displayName=v=>{let n=String(v??"").trim();while(n.length>1&&((n.startsWith("(")&&n.endsWith(")"))||(n.startsWith("[")&&n.endsWith("]"))||(n.startsWith("{")&&n.endsWith("}"))))n=n.slice(1,-1).trim();return n};const displaySource=v=>String(v??"").replace(/\bweb\s*site\b/gi,"Form");let state={people:[],history:[],brand:"Hero Lucky Draw",prize:"",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)||/^cleansol$/i.test(state.brand)){state.brand="Hero Lucky Draw"}if(/i\s*phone/i.test(state.prize||"")){state.prize="Hero Lucky Draw"}state.history=state.history.map(w=>/i\s*phone/i.test(w.prize||"")?{...w,prize:"Hero Lucky Draw"}:w)}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
+const displayName=v=>{let n=String(v??"").trim();while(n.length>1&&((n.startsWith("(")&&n.endsWith(")"))||(n.startsWith("[")&&n.endsWith("]"))||(n.startsWith("{")&&n.endsWith("}"))))n=n.slice(1,-1).trim();return n};const displaySource=v=>String(v??"").replace(/\bweb\s*site\b/gi,"Form");let state={people:[],history:[],brand:"Hero Lucky Draw",prize:"",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)||/^cleansol$/i.test(state.brand)){state.brand="Hero Lucky Draw"}if(/i\s*phone/i.test(state.prize||"")){state.prize="Hero Lucky Draw"}state.history=state.history.map(w=>/i\s*phone/i.test(w.prize||"")?{...w,prize:"Hero Lucky Draw"}:w)}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false,winnerRevealed=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));const _sn=$("savedNote");if(_sn)_sn.textContent="Saved on this browser"}catch(e){const _sn=$("savedNote");if(_sn)_sn.textContent="Storage full — changes may not survive reload";notify("Browser storage is full. Export winners before closing.")}}
 function notify(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
 function eligible(){const won=new Set(state.history.map(v=>v.id)),bad=new Set(state.ineligible||[]);return state.people.filter(p=>!won.has(p.id)&&!bad.has(p.id))}
@@ -1088,6 +1088,7 @@ function paintWheel(people){
 }
 function showPointer(people,angle,force=false,now=performance.now()){
   const n=people.length,i=pointerIndex(angle,n);
+  if(!spinning&&!winnerRevealed){shownIndex=-1;$("liveName").textContent=n?"—":"Add participants";$("liveName").title="";$("liveIndex").textContent="";return}
   if(!force&&(i===shownIndex||now-lastNameUpdate<65))return;
   shownIndex=i;lastNameUpdate=now;
   const name=i>=0?people[i].name:"Add participants";
@@ -1117,7 +1118,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
   const _ex=$("excludeWinners");if(_ex)_ex.checked=state.exclude;
   $("app").classList.toggle("spinning",spinning);
   $("wheelStatus").textContent=spinning?"":winnerSelected?"Winner selected":n?"":"Waiting for entries";
-  $("wheelHelp").textContent=spinning?"Watch the Winner Name above the wheel.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. Read the name at the pointer above the wheel.":"Add participants to start your giveaway.";
+  $("wheelHelp").textContent=spinning?"Watch the Winner Name above the wheel.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. The winner name appears above the wheel after the spin.":"Add participants to start your giveaway.";
   $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"Winner Name";$("liveEntry").dataset.winner=String(winnerSelected);
   $("hubLabel").textContent=spinning?"":winnerSelected?"WINNER":"SPIN";
   $("hubTime").hidden=!spinning;
@@ -1131,7 +1132,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
 $("spinDuration").oninput=e=>{if(spinning)return;state.spinSeconds=validDuration(e.target.value);renderDuration()};
 $("spinDuration").onchange=()=>{if(!spinning)save()};
 function addPeople(rows,skipDuplicates=true,replace=false){if(spinning)return 0;
-if(replace){state.people=[];state.history=[];state.ineligible=[];activeWinner=null}
+if(replace){state.people=[];state.history=[];state.ineligible=[];activeWinner=null;winnerRevealed=false}
 const existing=new Set(state.people.map(p=>String(p.entryId||p.name).toLowerCase()));let added=0,skipped=0;
 for(const row of rows){const r=Array.isArray(row)?{name:row[0],email:row[1],phone:row[2]}:row;
 const name=(String(r.name||"").trim()||"Name missing").slice(0,150);
@@ -1168,7 +1169,7 @@ function randomIndex(n){const arr=new Uint32Array(1),limit=Math.floor(4294967296
 function spin(){
   initAudio();
   if(spinning)return;const entries=eligible();if(!entries.length)return;
-  spinning=true;render(entries);lastCountdown=-1;
+  spinning=true;winnerRevealed=false;render(entries);lastCountdown=-1;
   const index=randomIndex(entries.length),step=TAU/entries.length,mid=-Math.PI/2+(index+.5)*step;
   const endMod=norm(-Math.PI/2-mid),start=rotation,seconds=validDuration(state.spinSeconds),duration=seconds*1000;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1187,7 +1188,7 @@ function spin(){
     updateCountdown((duration-(t-t0))/1000);
     if(progress<1){requestAnimationFrame(frame);return}
     rotation=norm(start+delta);draw(entries,rotation,true,t);
-    activeWinner=entries[index];spinning=false;stopWheelSound();
+    activeWinner=entries[index];spinning=false;winnerRevealed=true;stopWheelSound();
     const w={...activeWinner,prize:/i\s*phone/i.test(state.prize||"")||!state.prize?"Hero Lucky Draw":state.prize,time:new Date().toISOString()};
     state.history.push(w);save();render(entries,true);
     $("winnerNameBig").textContent=displayName(w.name)||"Name missing";$("winnerId").textContent=w.entryId||"—";
@@ -1234,7 +1235,7 @@ function revealSequence(w){clearReveal();$("revealNameText").textContent=display
 
 function showSheetBackdrop(winner,highlight=true){const body=$("sheetBackdropBody");body.replaceChildren();const people=state.people;let idx=people.findIndex(p=>p.id===winner.id);if(idx<0)idx=0;const count=34;let start=Math.max(0,Math.min(idx-3,Math.max(0,people.length-count)));const cell=(tr,text)=>{const td=document.createElement("td");td.textContent=text;tr.append(td)};for(let i=start;i<Math.min(people.length,start+count);i++){const p=people[i],tr=document.createElement("tr");tr.className=(p.id===winner.id&&highlight)?"sheet-winner":"dim";if(p.id===winner.id)tr.dataset.winner="1";cell(tr,String(p.srNo??i+1));cell(tr,p.entryId||"—");cell(tr,displayName(p.name));cell(tr,maskCnic(p.cnic));cell(tr,maskMobile(p.phone));cell(tr,displaySource(p.source)||"—");body.append(tr)}$("sheetBackdrop").classList.toggle("highlighted",!!highlight);$("sheetBackdrop").classList.add("show")}
 function hideSheetBackdrop(){$("sheetBackdrop").classList.remove("show")}
-function closeWinner(){clearReveal();hideSheetBackdrop();const d=$("winnerDialog");if(d.open)d.close();rotation=0;render()}$("winnerClose").onclick=closeWinner;$("againBtn").onclick=()=>{closeWinner();spin()};
+function closeWinner(){clearReveal();hideSheetBackdrop();const d=$("winnerDialog");if(d.open)d.close();rotation=0;winnerRevealed=false;activeWinner=null;render()}$("winnerClose").onclick=closeWinner;$("againBtn").onclick=()=>{closeWinner();spin()};
 if($("notEligibleBtn"))$("notEligibleBtn").onclick=()=>{if(!activeWinner)return;state.history=state.history.filter(w=>w.id!==activeWinner.id);state.ineligible=[...(state.ineligible||[]),activeWinner.id];activeWinner=null;save();closeWinner();notify("Marked not eligible — excluded from further spins");if(eligible().length)spin()};$("winnerDialog").addEventListener("cancel",e=>{e.preventDefault();closeWinner()});
 function celebrate(){const c=$("confetti");c.replaceChildren();
  const glossy=col=>`linear-gradient(135deg,rgba(255,255,255,.92),${col} 42%,${col} 78%,rgba(0,0,0,.12))`;
@@ -1251,7 +1252,7 @@ function branding(){ $("brandInput").value=state.brand;$("brandingDialog").showM
 function imageLoader(input,key){input.onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;if(!file.type.startsWith("image/")){notify("Please select an image.");return}if(file.size>15*1024*1024){notify("Please choose an image below 15 MB.");return}try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data});const max=key==="logo"?650:1100,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),cn=document.createElement("canvas");cn.width=Math.max(1,Math.round(img.naturalWidth*scale));cn.height=Math.max(1,Math.round(img.naturalHeight*scale));cn.getContext("2d").drawImage(img,0,0,cn.width,cn.height);state[key]=cn.toDataURL("image/webp",.86);save();renderBrand();notify("Image updated")}catch(e){notify("Could not load image. Try PNG or JPG.")}}}imageLoader($("logoFile"),"logo");$("logoUploadBtn").onclick=()=>$("logoFile").click();$("logoRemoveBtn").onclick=()=>{state.logo="";save();renderBrand();notify("Default logo restored")};
 for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>$(b.dataset.close).close();
 function setFullScreen(on){present=on;$("app").classList.toggle("present",on);$("presentBtn").textContent=on?"Exit Full Screen":"⛶ Full Screen"}$("presentBtn").onclick=async()=>{if(present){setFullScreen(false);if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){}}else{setFullScreen(true);try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){/* fullscreen blocked: LED layout stays as fallback */}}};document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&present)setFullScreen(false)});document.addEventListener("webkitfullscreenchange",()=>{if(!document.webkitFullscreenElement&&present)setFullScreen(false)});
-$("clearHistory").onclick=()=>{if(!spinning&&confirm("Clear all draw history? Previous winners will become eligible again.")){state.history=[];rotation=0;save();render()}};
+$("clearHistory").onclick=()=>{if(!spinning&&confirm("Clear all draw history? Previous winners will become eligible again.")){state.history=[];rotation=0;winnerRevealed=false;save();render()}};
 $("exportBtn").onclick=()=>{const csv=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const lines=[["ID","Name","CNIC (masked)","Mobile (masked)","Source","Prize","Draw time"],...state.history.map(w=>[w.entryId||"",w.name,maskCnic(w.cnic),maskMobile(w.phone),displaySource(w.source)||"",/i\s*phone/i.test(w.prize||"")?"Hero Lucky Draw":w.prize,w.time])].map(row=>row.map(csv).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob(["\uFEFF"+lines],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="giveaway-winners.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();
 </script>
