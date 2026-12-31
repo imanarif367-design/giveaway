@@ -961,19 +961,52 @@ body{background:
 .shell.present .mainhead h1{font-size:clamp(32px,5.6vh,108px)!important}
 .shell.present .wheel-area{width:min(40vh,88vw,980px)!important}
 @media(max-width:680px){.luck-begin{font-size:clamp(24px,7vw,34px)}}
+
+/* ===== Let the luck decide + big centered wheel + glossy soft decor ===== */
+.luck-decide{font-size:clamp(16px,2.2vw,24px)!important;color:#253885!important;font-weight:750;letter-spacing:.3px;margin:8px 0 0!important}
+.mainhead{margin:2px auto 4px!important}
+.wheel-area{width:min(760px,72vh,94vw)!important;max-width:94vw!important;margin:12px auto 14px!important}
+.live-entry{width:min(700px,94vw)}
+/* Full Screen: wheel dominant, vertically centered, balanced gaps */
+.shell.present{padding:1.2vh 1.6vw!important}
+.shell.present .mainhead{margin:.2vh auto .4vh!important}
+.shell.present .mainhead h1{font-size:clamp(34px,5.4vh,104px)!important}
+.shell.present .luck-begin{font-size:clamp(20px,3.4vh,64px);margin-top:.3vh}
+.shell.present .spin-wheel-text{font-size:clamp(15px,2.5vh,48px);margin-top:.4vh}
+.shell.present .luck-decide{font-size:clamp(14px,2.2vh,42px)!important;margin-top:.3vh!important}
+.shell.present .dashboard{justify-content:center!important}
+.shell.present .dashboard .wheel-panel{justify-content:center!important;gap:.9vh;padding:.4vh 1vw!important}
+.shell.present .wheel-status-row{margin-bottom:0!important}
+.shell.present .live-entry{width:min(860px,84vw);padding:.85vh 1.2vw;margin:0}
+.shell.present .wheel-area{width:min(58vh,90vw,1150px)!important;max-width:90vw!important;margin:.4vh auto!important;flex:0 0 auto}
+.shell.present .wheel-footer{margin-top:.2vh}
+.shell.present .spinmain{font-size:clamp(18px,2.8vh,54px);padding:1.25vh 3.4vw;width:min(500px,84vw)}
+.shell.present .popper{width:5.4vh!important;height:12.5vh!important}
+.shell.present .popper-left{left:-15vh}.shell.present .popper-right{right:-15vh}
+@media(max-width:900px){.shell.present .wheel-area{width:min(92vw,560px)!important}.wheel-area{width:min(94vw,560px)!important}}
+/* Glossy premium soft decor: sheen ribbons, reflective balls, subtle stars */
+.campaign-decor .curl{opacity:.88;filter:drop-shadow(0 14px 16px rgba(170,95,30,.22)) saturate(1.06) brightness(1.03)}
+.campaign-decor .curl.silver{opacity:.8}
+.campaign-decor .ball{transform:scale(.86);box-shadow:inset -5px -7px 12px rgba(90,45,5,.30),inset 4px 5px 9px rgba(255,255,255,.65),0 10px 16px rgba(150,85,25,.28)!important}
+.campaign-decor .ball.blue{background:radial-gradient(circle at 30% 24%,#dbe6ff 0%,#7d97dd 26%,#253885 62%,#101f52 100%)!important}
+.campaign-decor .ball.gold{background:radial-gradient(circle at 30% 24%,#fff3d6 0%,#f6c877 30%,#e29a35 62%,#a86410 100%)!important}
+.campaign-decor .ball.pearl{background:radial-gradient(circle at 30% 24%,#ffffff 0%,#fdf3e6 34%,#ecd9c0 68%,#c3a37e 100%)!important}
+.campaign-decor .ball:after{left:20%;top:13%;width:34%;height:24%;background:radial-gradient(ellipse at center,rgba(255,255,255,.98),rgba(255,255,255,0) 72%);filter:blur(.6px)}
+.campaign-decor .star{width:17px!important;height:17px!important;opacity:.55!important;background:linear-gradient(160deg,#ffd9a0,#eda63f)!important;filter:drop-shadow(0 3px 5px rgba(170,95,30,.25))}
+.popper{opacity:.9;filter:drop-shadow(0 12px 18px rgba(138,90,43,.26))}
 </style>
 </head>
 <body>
 <div class="campaign-decor" aria-hidden="true"><i class="vignette"></i><i class="floor"></i><svg class="curl tr" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#f47b23"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb1)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl lm" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#ef7d1a"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb2)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl silver" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e8dccb"/><stop offset="1" stop-color="#bfae97"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb3)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl br" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#f47b23"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb4)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl bl" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a95c"/><stop offset=".48" stop-color="#e8730f"/><stop offset="1" stop-color="#b95008"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb5)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><i class="ball pearl" style="width:27px;height:27px;top:27%;left:5.5%"></i><i class="ball blue" style="width:24px;height:24px;top:68%;left:8.5%"></i><i class="ball gold" style="width:27px;height:27px;top:76%;left:3.5%"></i><i class="ball pearl" style="width:17px;height:17px;top:38%;right:5%"></i><i class="ball gold" style="width:29px;height:29px;top:71%;right:2.5%"></i><i class="ball pearl" style="width:25px;height:25px;top:79%;right:4.5%"></i><i class="ball pearl" style="width:31px;height:31px;top:93%;left:6%"></i><i class="ball gold" style="width:15px;height:15px;top:60%;left:2.5%"></i><i class="ball blue" style="width:14px;height:14px;top:88%;right:8%"></i><i class="star" style="top:41%;left:3%"></i><i class="star" style="top:66%;right:10.5%"></i><i class="star" style="top:30%;right:2.8%"></i></div>
 <div class="shell" id="app">
 <header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" aria-label="Cleansol"><img class="logo-mark" src="cleansol-logo.png" alt=""><img class="logo-word" src="cleansol-logo.png" alt="Cleansol"></div></div><div class="head-actions"><button id="changeSheetBtn" class="pill-btn" type="button">Import</button><button id="presentBtn" class="pill-btn">⛶ Full Screen</button></div></header>
-<section class="mainhead"><div><h1>Lucky <span>Draw</span></h1><div class="luck-begin">Let the <span>Luck</span> Begin!</div><div class="spin-wheel-text">Spin the wheel</div><p>Every entry an equal chance to win</p></div></section>
+<section class="mainhead"><div><h1>Lucky <span>Draw</span></h1><div class="luck-begin">Let the <span>Luck</span> Begin!</div><div class="spin-wheel-text">Spin the wheel</div><p class="luck-decide">Let the luck decide</p></div></section>
 <main class="dashboard">
 
 <section class="panel wheel-panel"><div class="panelhead wheel-status-row"><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">Winner Name</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex" hidden></span></div><div class="wheel-area"><div class="popper popper-left" aria-hidden="true"><i></i></div><div class="popper popper-right" aria-hidden="true"><i></i></div><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin the wheel</button></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
 </main>
 <section class="panel history-panel"><div class="history-head"><h2>Winner Name <span class="count" id="historyCount">0</span></h2><div class="list-actions"><button class="ghost small" id="exportBtn" disabled>Export winners</button><button class="ghost small danger" id="clearHistory" disabled>Clear history</button></div></div><div class="history-list" id="historyList"><span class="helper">Winners will appear here after each spin.</span></div></section>
-<div class="foot"><span>Each eligible entry has an equal chance of winning.</span><span>Participant data stays in this browser.</span></div>
+<div class="foot"><span>Let the luck decide.</span><span>Participant data stays in this browser.</span></div>
 </div>
 <input type="file" id="logoFile" accept="image/*" hidden><input type="file" id="csvFile" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden>
 <dialog id="brandingDialog"><div class="panelhead"><h2>Customize giveaway</h2><button class="iconbtn" data-close="brandingDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Company name</span><input id="brandInput" maxlength="90"></label><div><span class="formlabel">Company logo</span><div class="field-row"><button class="primary" id="logoUploadBtn">Upload logo</button><button class="ghost" id="logoRemoveBtn">Use default</button></div><p class="helper">PNG, JPG, or WebP. You can upload a logo if needed.</p></div></div></div><div class="dialog-actions"><button class="primary" id="saveBranding">Save changes</button></div></dialog>
@@ -1055,7 +1088,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
   const _ex=$("excludeWinners");if(_ex)_ex.checked=state.exclude;
   $("app").classList.toggle("spinning",spinning);
   $("wheelStatus").textContent=spinning?"":winnerSelected?"Winner selected":n?"":"Waiting for entries";
-  $("wheelHelp").textContent=spinning?"Watch the name at the pointer. Every eligible entry has an equal chance.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. Read the name at the pointer above the wheel.":"Add participants to start your giveaway.";
+  $("wheelHelp").textContent=spinning?"Watch the Winner Name above the wheel.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. Read the name at the pointer above the wheel.":"Add participants to start your giveaway.";
   $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"Winner Name";$("liveEntry").dataset.winner=String(winnerSelected);
   $("hubLabel").textContent=spinning?"":winnerSelected?"WINNER":"SPIN";
   $("hubTime").hidden=!spinning;
