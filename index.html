@@ -91,7 +91,6 @@ dialog{color:var(--text);border:1px solid #3b465c;border-radius:22px;padding:25p
 #sheetBackdrop{position:fixed;inset:0;z-index:35;background:#faf1e5;color:#253885;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden;font-size:14px}
 #sheetBackdrop.show{opacity:1}
 #sheetBackdrop .sheet-head{background:#253885;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:800;box-shadow:0 2px 10px #0003}
-#sheetBackdrop .sheet-head small{font-weight:700;opacity:.92}
 #sheetBackdrop .sheet-scroll{position:absolute;inset:47px 0 0;overflow:hidden}
 #sheetBackdrop table{width:100%;border-collapse:collapse;background:#fff;animation:sheetScroll 1.1s cubic-bezier(.2,.8,.25,1)}
 @keyframes sheetScroll{from{transform:translateY(-46px)}to{transform:translateY(0)}}
@@ -278,8 +277,6 @@ input:focus,textarea:focus,.import-dialog select:focus{border-color:#f47b2388;bo
 #sheetBackdrop .sheet-head{background:linear-gradient(92deg,#0d0d10 0,#1b2a66 46%,#253885 78%,#f47b23 100%);
  color:#fff;padding:13px 20px;font-size:16px;letter-spacing:.2px;border-bottom:3px solid #f47b23;
  box-shadow:0 4px 18px rgba(27,42,102,.28)}
-#sheetBackdrop .sheet-head small{font-weight:700;color:#ffe3c2;background:#ffffff1a;border:1px solid #ffffff33;
- padding:4px 11px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
 #sheetBackdrop table{background:#fff}
 #sheetBackdrop th{background:#141417;color:#fff;font-weight:750;border-right:1px solid #2c2c31;
  border-bottom:3px solid #f47b23;padding:10px 12px;letter-spacing:.02em}
@@ -369,7 +366,6 @@ dialog::backdrop{background:rgba(37,56,133,.45)}
 /* excel sheet backdrop */
 #sheetBackdrop{background:#faf1e5;color:#253885}
 .sheet-head{background:linear-gradient(90deg,#253885,#3a4fa3);color:#faf1e5;border-bottom:3px solid #f47b23}
-.sheet-head small{color:#e8893a}
 #sheetBackdrop thead th{background:#253885;color:#faf1e5;border-bottom:3px solid #f47b23}
 #sheetBackdrop td{border-bottom:1px solid #f0e0c4;background:#fffdf8;color:#33355c}
 #sheetBackdrop tr.sheet-winner td{background:#ffe3c2!important;color:#253885;font-weight:800;box-shadow:inset 0 3px 0 #f47b23,inset 0 -3px 0 #f47b23}
@@ -395,7 +391,6 @@ dialog::backdrop{background:rgba(37,56,133,.45)}
 #sheetBackdrop{position:fixed!important;inset:0!important;z-index:60!important;background:rgba(27,42,102,.58)!important;backdrop-filter:blur(3px);display:flex!important;flex-direction:column;align-items:center;padding:26px 18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s;overflow:hidden}
 #sheetBackdrop.show{opacity:1!important;visibility:visible;pointer-events:auto}
 #sheetBackdrop .sheet-head{width:min(1180px,96vw);background:linear-gradient(90deg,#253885,#3a4fa3)!important;color:#faf1e5!important;border-bottom:3px solid #f47b23!important;border-radius:16px 16px 0 0;padding:14px 20px;font-size:17px;box-shadow:0 18px 50px rgba(27,42,102,.35)}
-#sheetBackdrop .sheet-head small{color:#e8893a!important;background:rgba(250,241,229,.14)!important;border:1px solid rgba(250,241,229,.35)!important}
 #sheetBackdrop .sheet-scroll{position:relative!important;inset:auto!important;width:min(1180px,96vw);max-height:calc(100vh - 150px);overflow:hidden;background:#fffdf8;border-radius:0 0 16px 16px;box-shadow:0 24px 60px rgba(27,42,102,.35)}
 #sheetBackdrop table{width:100%;background:#fffdf8}
 #sheetBackdrop th{background:#253885!important;color:#faf1e5!important;border-bottom:3px solid #f47b23!important;border-right:1px solid rgba(250,241,229,.18)!important}
@@ -1033,7 +1028,7 @@ body{background:
 <input type="file" id="logoFile" accept="image/*" hidden><input type="file" id="csvFile" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden>
 <dialog id="brandingDialog"><div class="panelhead"><h2>Customize giveaway</h2><button class="iconbtn" data-close="brandingDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Company name</span><input id="brandInput" maxlength="90"></label><div><span class="formlabel">Company logo</span><div class="field-row"><button class="primary" id="logoUploadBtn">Upload logo</button><button class="ghost" id="logoRemoveBtn">Use default</button></div><p class="helper">PNG, JPG, or WebP. You can upload a logo if needed.</p></div></div></div><div class="dialog-actions"><button class="primary" id="saveBranding">Save changes</button></div></dialog>
 <dialog id="importDialog" class="import-dialog"><div class="panelhead"><div><h2>Import participants</h2><p class="helper" id="importFilename"></p></div><button class="iconbtn" data-close="importDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Worksheet</span><select id="sheetSelect"></select></label><label class="toggle"><input id="firstHeader" type="checkbox" checked> First row contains column headings</label><div class="import-columns"><label><span class="formlabel">ID column</span><select id="idCol"></select></label><label><span class="formlabel">Name column</span><select id="nameCol"></select></label><label><span class="formlabel">CNIC column</span><select id="cnicCol"></select></label><label><span class="formlabel">Mobile / User ID column</span><select id="phoneCol"></select></label><label><span class="formlabel">Entry Source column</span><select id="sourceCol"></select></label><label><span class="formlabel">Email (optional)</span><select id="emailCol"></select></label></div><p class="helper">Uploading a sheet replaces the current participants and resets previous winners, so nobody can win twice from the same sheet.</p><div><div class="panelhead"><h3 style="font-size:14px;margin:0">Preview</h3></div><div class="import-preview" id="importPreview"></div></div><label class="toggle"><input id="skipDuplicates" type="checkbox" checked> Skip exact duplicate entries</label></div><div class="dialog-actions"><button class="ghost" data-close="importDialog">Cancel</button><button class="primary" id="confirmImport">Import participants</button></div></dialog><dialog id="editDialog"><div class="panelhead"><h2>Edit participant</h2><button data-close="editDialog" class="iconbtn" aria-label="Close">✕</button></div><form id="editForm" class="dialog-grid"><label><span class="formlabel">Full name</span><input id="editName" required maxlength="150"></label><label><span class="formlabel">Email</span><input id="editEmail" type="email" maxlength="200"></label><label><span class="formlabel">Phone</span><input id="editPhone" maxlength="60" type="tel"></label><button type="submit" class="primary">Save participant</button></form></dialog>
-<div id="revealName" aria-hidden="true"><div class="rn-inner"><div class="rn-label">Winner</div><div class="rn-name" id="revealNameText"></div></div></div><div id="sheetBackdrop" aria-hidden="true"><div class="scanline"></div><div class="sheet-head"><span>Participants</span><small>Others are hidden</small></div><div class="sheet-scroll"><table><thead><tr><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th></tr></thead><tbody id="sheetBackdropBody"></tbody></table></div></div>
+<div id="revealName" aria-hidden="true"><div class="rn-inner"><div class="rn-label">Winner</div><div class="rn-name" id="revealNameText"></div></div></div><div id="sheetBackdrop" aria-hidden="true"><div class="scanline"></div><div class="sheet-head"><span>Participants</span></div><div class="sheet-scroll"><table><thead><tr><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th></tr></thead><tbody id="sheetBackdropBody"></tbody></table></div></div>
 <dialog id="winnerDialog" class="winner-dialog"><div class="trophy">🏆</div><div class="winner-top">Congratulations! We have a winner</div><h2 id="winnerNameBig"></h2><div class="winner-details">
 <div class="box"><small>ID</small><b id="winnerId">—</b></div>
 <div class="box"><small>CNIC number</small><b id="winnerCnic">—</b></div>
