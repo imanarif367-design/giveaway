@@ -928,20 +928,35 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 .shell.present .head-actions{display:none!important}
 .shell.present .spin-settings{display:none!important}
 .shell.present .header{min-height:0!important;height:auto!important;padding:0!important;border-bottom:none!important}
+
+/* ===== Reference background: peach studio, ribbons, balls, stars ===== */
+body{background:
+ radial-gradient(ellipse 75% 52% at 50% 16%,#fff7ea 0%,#fdeed8 34%,rgba(251,227,200,0) 72%),
+ radial-gradient(ellipse 90% 34% at 50% 108%,#ffe9cd 0%,#f3c99b 46%,rgba(238,185,141,0) 78%),
+ radial-gradient(ellipse 120% 95% at 50% 42%,#fbe3c8 0%,#f6d3ab 58%,#efc093 84%,#e8ae7e 100%)!important;
+ background-attachment:fixed!important}
+.campaign-decor{z-index:0!important}
+.campaign-decor .vignette{inset:0;box-shadow:inset 0 0 18vmax rgba(190,110,45,.28),inset 0 -12vh 16vh rgba(205,125,55,.18)}
+.campaign-decor .floor{left:50%;bottom:-16vh;width:92vw;height:34vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 42%,rgba(255,244,226,.95),rgba(246,211,171,.55) 52%,rgba(238,185,141,0) 74%)}
+.campaign-decor .curl{position:absolute;width:min(24vw,340px);height:auto;filter:drop-shadow(0 10px 12px rgba(170,95,30,.28))}
+.campaign-decor .curl.tr{top:19%;right:-72px;transform:rotate(-13deg)}
+.campaign-decor .curl.lm{top:51%;left:-78px;transform:rotate(17deg) scaleX(-1)}
+.campaign-decor .curl.br{bottom:2.5%;right:-46px;width:min(19vw,270px);transform:rotate(-9deg)}
+.campaign-decor .curl.bl{bottom:9%;left:-86px;width:min(17vw,240px);transform:rotate(13deg) scaleX(-1);opacity:.9}
+.campaign-decor .curl.silver{top:46%;right:-58px;width:min(13vw,185px);transform:rotate(64deg);opacity:.92}
+.campaign-decor .ball{opacity:1!important;box-shadow:inset -4px -6px 10px rgba(90,45,5,.28),inset 3px 4px 7px rgba(255,255,255,.55),0 7px 12px rgba(150,85,25,.30)!important}
+.campaign-decor .ball:after{content:"";position:absolute;left:22%;top:16%;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px)}
+.campaign-decor .star{width:26px!important;height:26px!important;opacity:.9!important;background:linear-gradient(160deg,#ffc46b,#f08c1e)!important;filter:drop-shadow(0 4px 5px rgba(170,95,30,.30))}
+@media(max-width:760px){
+ .campaign-decor .curl{width:150px}.campaign-decor .curl.tr{right:-58px;top:15%}
+ .campaign-decor .curl.lm{left:-64px}.campaign-decor .curl.br{width:125px;right:-42px}
+ .campaign-decor .curl.bl{width:110px;left:-58px}.campaign-decor .curl.silver{width:92px;right:-42px}
+ .campaign-decor .star{width:17px!important;height:17px!important}
+}
 </style>
 </head>
 <body>
-<div class="campaign-decor" aria-hidden="true">
-<i class="ribbon" style="top:8%;left:-70px;transform:rotate(-16deg)"></i>
-<i class="ribbon silver" style="bottom:7%;right:-70px;transform:rotate(-14deg)"></i>
-<i class="ball pearl" style="width:12px;height:12px;top:26%;left:4%"></i>
-<i class="ball gold" style="width:10px;height:10px;top:72%;left:3%"></i>
-<i class="ball blue" style="width:11px;height:11px;top:34%;right:3.5%"></i>
-<i class="ball pearl" style="width:9px;height:9px;bottom:12%;right:5%"></i>
-<i class="star" style="top:48%;left:2.5%"></i>
-<i class="star" style="top:58%;right:3%"></i>
-<i class="star" style="bottom:20%;left:6%"></i>
-</div>
+<div class="campaign-decor" aria-hidden="true"><i class="vignette"></i><i class="floor"></i><svg class="curl tr" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#f47b23"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb1)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl lm" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#ef7d1a"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb2)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl silver" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e8dccb"/><stop offset="1" stop-color="#bfae97"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb3)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl br" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9b26b"/><stop offset=".48" stop-color="#f47b23"/><stop offset="1" stop-color="#c75b0d"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb4)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><svg class="curl bl" viewBox="0 0 220 92" aria-hidden="true"><defs><linearGradient id="rb5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a95c"/><stop offset=".48" stop-color="#e8730f"/><stop offset="1" stop-color="#b95008"/></linearGradient></defs><path d="M2 34 C48 4 84 66 128 38 C158 19 188 8 218 16 L214 48 C182 40 156 54 126 70 C82 94 44 42 4 66 Z" fill="url(#rb5)"/><path d="M8 40 C50 14 84 68 126 42 C156 24 186 14 212 20" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/></svg><i class="ball pearl" style="width:27px;height:27px;top:27%;left:5.5%"></i><i class="ball blue" style="width:24px;height:24px;top:68%;left:8.5%"></i><i class="ball gold" style="width:27px;height:27px;top:76%;left:3.5%"></i><i class="ball pearl" style="width:17px;height:17px;top:38%;right:5%"></i><i class="ball gold" style="width:29px;height:29px;top:71%;right:2.5%"></i><i class="ball pearl" style="width:25px;height:25px;top:79%;right:4.5%"></i><i class="ball pearl" style="width:31px;height:31px;top:93%;left:6%"></i><i class="ball gold" style="width:15px;height:15px;top:60%;left:2.5%"></i><i class="ball blue" style="width:14px;height:14px;top:88%;right:8%"></i><i class="star" style="top:41%;left:3%"></i><i class="star" style="top:66%;right:10.5%"></i><i class="star" style="top:30%;right:2.8%"></i></div>
 <div class="shell" id="app">
 <header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" aria-label="Cleansol"><img class="logo-mark" src="cleansol-logo.png" alt=""><img class="logo-word" src="cleansol-logo.png" alt="Cleansol"></div></div><div class="head-actions"><button id="changeSheetBtn" class="pill-btn" type="button">Import</button><button id="presentBtn" class="pill-btn">⛶ Full Screen</button></div></header>
 <section class="mainhead"><div><h1>Lucky <span>Draw</span></h1><div class="spin-wheel-text">Spin the wheel</div><p>Every entry an equal chance to win</p></div></section>
