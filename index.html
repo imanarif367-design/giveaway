@@ -1014,7 +1014,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
   $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"NAME AT POINTER";$("liveEntry").dataset.winner=String(winnerSelected);
   $("hubLabel").textContent=spinning?"DRAWING":winnerSelected?"WINNER":"SPIN";
   $("hubTime").hidden=!spinning;
-  $("spinBtn").textContent=spinning?"Drawing winner…":"Spin to draw winner";
+  $("spinBtn").textContent=spinning?"Drawing winner…":"Spin the wheel";
   for(const id of ["spinBtn","hubSpin"])$(id).disabled=spinning||winnerSelected||!n;
   for(const id of ["shuffleBtn","clearBtn"])$(id).disabled=spinning||!state.people.length;
   for(const id of ["importExcelBtn","changeSheetBtn","excludeWinners","spinDuration"])$(id).disabled=spinning;
