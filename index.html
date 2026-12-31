@@ -992,6 +992,10 @@ body{background:
 .campaign-decor .ball:after{left:20%;top:13%;width:34%;height:24%;background:radial-gradient(ellipse at center,rgba(255,255,255,.98),rgba(255,255,255,0) 72%);filter:blur(.6px)}
 .campaign-decor .star{width:17px!important;height:17px!important;opacity:.55!important;background:linear-gradient(160deg,#ffd9a0,#eda63f)!important;filter:drop-shadow(0 3px 5px rgba(170,95,30,.25))}
 .popper{opacity:.9;filter:drop-shadow(0 12px 18px rgba(138,90,43,.26))}
+/* Winner card order: name biggest on top, then ID / CNIC / Platform */
+.winner-dialog h2#winnerNameBig{font-size:clamp(34px,6vw,58px)!important;line-height:1.08;white-space:normal!important;overflow-wrap:anywhere;margin:12px 0 8px;color:#253885!important}
+.winner-details .box b#winnerId{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+@media(max-width:680px){.winner-dialog h2#winnerNameBig{font-size:clamp(28px,9vw,42px)!important}}
 </style>
 </head>
 <body>
@@ -1010,8 +1014,8 @@ body{background:
 <dialog id="brandingDialog"><div class="panelhead"><h2>Customize giveaway</h2><button class="iconbtn" data-close="brandingDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Company name</span><input id="brandInput" maxlength="90"></label><div><span class="formlabel">Company logo</span><div class="field-row"><button class="primary" id="logoUploadBtn">Upload logo</button><button class="ghost" id="logoRemoveBtn">Use default</button></div><p class="helper">PNG, JPG, or WebP. You can upload a logo if needed.</p></div></div></div><div class="dialog-actions"><button class="primary" id="saveBranding">Save changes</button></div></dialog>
 <dialog id="importDialog" class="import-dialog"><div class="panelhead"><div><h2>Import participants</h2><p class="helper" id="importFilename"></p></div><button class="iconbtn" data-close="importDialog" aria-label="Close">✕</button></div><div class="dialog-grid"><label><span class="formlabel">Worksheet</span><select id="sheetSelect"></select></label><label class="toggle"><input id="firstHeader" type="checkbox" checked> First row contains column headings</label><div class="import-columns"><label><span class="formlabel">ID column</span><select id="idCol"></select></label><label><span class="formlabel">Name column</span><select id="nameCol"></select></label><label><span class="formlabel">CNIC column</span><select id="cnicCol"></select></label><label><span class="formlabel">Mobile / User ID column</span><select id="phoneCol"></select></label><label><span class="formlabel">Entry Source column</span><select id="sourceCol"></select></label><label><span class="formlabel">Email (optional)</span><select id="emailCol"></select></label></div><p class="helper">Uploading a sheet replaces the current participants and resets previous winners, so nobody can win twice from the same sheet.</p><div><div class="panelhead"><h3 style="font-size:14px;margin:0">Preview</h3></div><div class="import-preview" id="importPreview"></div></div><label class="toggle"><input id="skipDuplicates" type="checkbox" checked> Skip exact duplicate entries</label></div><div class="dialog-actions"><button class="ghost" data-close="importDialog">Cancel</button><button class="primary" id="confirmImport">Import participants</button></div></dialog><dialog id="editDialog"><div class="panelhead"><h2>Edit participant</h2><button data-close="editDialog" class="iconbtn" aria-label="Close">✕</button></div><form id="editForm" class="dialog-grid"><label><span class="formlabel">Full name</span><input id="editName" required maxlength="150"></label><label><span class="formlabel">Email</span><input id="editEmail" type="email" maxlength="200"></label><label><span class="formlabel">Phone</span><input id="editPhone" maxlength="60" type="tel"></label><button type="submit" class="primary">Save participant</button></form></dialog>
 <div id="sheetBackdrop" aria-hidden="true"><div class="sheet-head"><span>Participants</span><small>Others are hidden</small></div><div class="sheet-scroll"><table><thead><tr><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th></tr></thead><tbody id="sheetBackdropBody"></tbody></table></div></div>
-<dialog id="winnerDialog" class="winner-dialog"><div class="trophy">🏆</div><div class="winner-top">Congratulations! We have a winner</div><h2 id="winnerIdBig"></h2><div class="winner-details">
-<div class="box"><small>Name</small><b id="winnerName">—</b></div>
+<dialog id="winnerDialog" class="winner-dialog"><div class="trophy">🏆</div><div class="winner-top">Congratulations! We have a winner</div><h2 id="winnerNameBig"></h2><div class="winner-details">
+<div class="box"><small>ID</small><b id="winnerId">—</b></div>
 <div class="box"><small>CNIC number</small><b id="winnerCnic">—</b></div>
 <div class="box"><small>Platform</small><b id="winnerSource">—</b></div>
 </div><div class="dialog-actions"><button class="primary" id="againBtn">Spin again</button><button id="winnerClose" class="ghost">Close</button></div></dialog>
@@ -1157,7 +1161,7 @@ function spin(){
     activeWinner=entries[index];spinning=false;
     const w={...activeWinner,prize:/i\s*phone/i.test(state.prize||"")||!state.prize?"Hero Lucky Draw":state.prize,time:new Date().toISOString()};
     state.history.push(w);save();render(entries,true);
-    $("winnerIdBig").textContent=w.entryId||"—";$("winnerName").textContent=displayName(w.name)||"Name missing";
+    $("winnerNameBig").textContent=displayName(w.name)||"Name missing";$("winnerId").textContent=w.entryId||"—";
     $("winnerCnic").textContent=maskCnic(w.cnic);$("winnerSource").textContent=w.source||"—";
     
     showSheetBackdrop(w);const dlg=$("winnerDialog");dlg.classList.remove("pop");void dlg.offsetWidth;dlg.classList.add("pop");
