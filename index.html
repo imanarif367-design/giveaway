@@ -699,11 +699,65 @@ dialog{padding:20px 16px;width:calc(100vw - 24px)}
 .participant-table{min-width:660px}
 .wheel-area{width:min(92vw,calc(100dvh - 390px),520px)!important;min-width:min(92vw,280px)}
 }
+
+/* ===== 100-inch LED Full Screen layout: everything on one screen, nothing cut ===== */
+.shell.present{height:100dvh;max-height:100dvh;width:100vw;max-width:none;overflow:hidden;display:flex;flex-direction:column;padding:1vh 1.4vw;box-sizing:border-box;margin:0}
+.shell.present .foot{display:none!important}
+.shell.present .header{height:auto;min-height:0;flex:0 0 auto;padding:.4vh 0;border-bottom:2px solid #253885}
+.shell.present .hero-logo{height:clamp(34px,5.2vh,104px)!important;width:auto}
+.shell.present .logo{height:clamp(34px,5.2vh,104px)!important;width:auto!important}
+.shell.present .logo img{height:100%;width:auto;object-fit:contain}
+.shell.present .head-actions button{font-size:clamp(14px,1.9vh,34px);padding:.8vh 1.4vw;border-radius:999px}
+.shell.present .mainhead{flex:0 0 auto;display:flex;align-items:baseline;gap:1.5vw;margin:.6vh 0 .8vh;max-width:none}
+.shell.present .mainhead h1{font-size:clamp(26px,4.6vh,92px);line-height:1.05;margin:0}
+.shell.present .mainhead p{display:block;font-size:clamp(12px,1.8vh,34px);margin:0}
+.shell.present .dashboard{flex:1 1 auto;min-height:0;display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:1.1vw;max-width:none;width:100%;margin:0;align-items:stretch}
+.shell.present .wheel-panel,.shell.present .entries{display:flex!important;flex-direction:column;min-height:0;max-height:none;width:auto;padding:1.2vh 1.2vw;overflow:hidden}
+.shell.present .panelhead{margin-bottom:.6vh}
+.shell.present .panelhead h2,.shell.present .history-head h2{font-size:clamp(17px,2.7vh,52px);margin:0}
+.shell.present .wheel-status{font-size:clamp(12px,1.7vh,32px)}
+.shell.present .spin-settings{margin:.4vh 0;padding:.7vh 1vw}
+.shell.present .spin-settings label,.shell.present .duration-value{font-size:clamp(13px,1.9vh,36px)}
+.shell.present .duration-scale{font-size:clamp(10px,1.4vh,26px)}
+.shell.present .live-entry{min-height:0;padding:.7vh 1vw;margin:.4vh 0}
+.shell.present .live-entry .live-name{font-size:clamp(18px,3.2vh,62px)}
+.shell.present .live-entry .live-label{font-size:clamp(10px,1.4vh,26px)}
+.shell.present .wheel-area{width:min(46.5vh,100%,1180px)!important;max-width:1180px!important;margin:auto}
+.shell.present .wheel-footer{margin-top:.6vh}
+.shell.present .spinmain{font-size:clamp(16px,2.4vh,46px);padding:1.1vh 3vw}
+.shell.present .wheel-help-large,.shell.present .winner-latest{display:none!important}
+.shell.present .entries .import-launch{padding:.9vh 1vw;margin-bottom:.8vh}
+.shell.present .entries .import-launch strong{font-size:clamp(14px,2vh,38px)}
+.shell.present .entries .import-launch small{font-size:clamp(11px,1.6vh,30px)}
+.shell.present .entries .divider{margin:.6vh 0}
+.shell.present .list-head b{font-size:clamp(14px,2vh,38px)}
+.shell.present .entries .ghost.small,.shell.present .history-panel .ghost.small{font-size:clamp(12px,1.7vh,32px);padding:.6vh 1vw}
+.shell.present .entries input[type=search]{font-size:clamp(14px,1.9vh,36px);padding:.8vh 1vw;margin:.6vh 0}
+.shell.present .participant-table-wrap{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto}
+.shell.present .participant-table{font-size:clamp(12px,1.65vh,31px)}
+.shell.present .participant-table th,.shell.present .participant-table td{padding:.55vh .6vw;white-space:nowrap}
+.shell.present .entries .helper{font-size:clamp(10px,1.4vh,26px);margin:.6vh 0}
+.shell.present .entries .toggle{font-size:clamp(12px,1.7vh,32px)}
+.shell.present .countnote{font-size:clamp(10px,1.4vh,26px)}
+.shell.present .history-panel{display:block!important;flex:0 0 14.5vh;min-height:0;margin-top:1vh;padding:1vh 1.2vw;overflow:hidden}
+.shell.present .history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6vh}
+.shell.present .history-list{display:flex!important;flex-direction:row;gap:.8vw;overflow-x:auto;overflow-y:hidden;height:calc(100% - 4.6vh);align-items:stretch}
+.shell.present .history-card,.shell.present .history-item{flex:0 0 auto;min-width:15vw;max-width:22vw;width:auto;font-size:clamp(12px,1.7vh,32px);padding:.8vh 1vw;overflow:hidden}
+.shell.present .history-panel .helper{font-size:clamp(12px,1.8vh,34px)}
+@media (max-width:900px){
+ .shell.present{height:auto;max-height:none;overflow:visible}
+ .shell.present .dashboard{display:flex!important;flex-direction:column}
+ .shell.present .wheel-area{width:min(92vw,520px)!important}
+ .shell.present .history-panel{flex:none}
+ .shell.present .history-list{flex-direction:column;height:auto;overflow:visible}
+ .shell.present .history-card,.shell.present .history-item{max-width:none;width:100%}
+ .shell.present .participant-table-wrap{max-height:320px!important}
+}
 </style>
 </head>
 <body>
 <div class="shell" id="app">
-<header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" id="brandLogo" aria-hidden="true"><img src="cleansol-logo.png" alt=""></div></div><div class="head-actions"><button class="ghost edit-control" id="brandingBtn">Customize branding</button><button id="presentBtn">⛶ Presentation</button></div></header>
+<header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" id="brandLogo" aria-hidden="true"><img src="cleansol-logo.png" alt=""></div></div><div class="head-actions"><button id="presentBtn">⛶ Full Screen</button></div></header>
 <section class="mainhead"><div><h1>Hero Lucky Draw</h1><p>Every entry. An equal chance to win.</p></div></section>
 <main class="dashboard">
 
@@ -799,7 +853,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
   $("spinBtn").textContent=spinning?"Drawing winner…":"Spin to draw winner";
   for(const id of ["spinBtn","hubSpin"])$(id).disabled=spinning||winnerSelected||!n;
   for(const id of ["shuffleBtn","clearBtn"])$(id).disabled=spinning||!state.people.length;
-  for(const id of ["importExcelBtn","excludeWinners","spinDuration","brandingBtn"])$(id).disabled=spinning;
+  for(const id of ["importExcelBtn","excludeWinners","spinDuration"])$(id).disabled=spinning;
   
   renderDuration();draw(displayEntries,rotation,true)
 }
@@ -878,10 +932,10 @@ function hideSheetBackdrop(){$("sheetBackdrop").classList.remove("show")}
 function closeWinner(){hideSheetBackdrop();const d=$("winnerDialog");if(d.open)d.close();rotation=0;render()}$("winnerClose").onclick=closeWinner;$("againBtn").onclick=()=>{closeWinner();spin()};
 if($("notEligibleBtn"))$("notEligibleBtn").onclick=()=>{if(!activeWinner)return;state.history=state.history.filter(w=>w.id!==activeWinner.id);state.ineligible=[...(state.ineligible||[]),activeWinner.id];activeWinner=null;save();closeWinner();notify("Marked not eligible — excluded from further spins");if(eligible().length)spin()};$("winnerDialog").addEventListener("cancel",e=>{e.preventDefault();closeWinner()});
 function celebrate(){const c=$("confetti");c.replaceChildren();for(let i=0;i<74;i++){const x=document.createElement("i");x.style.left=Math.random()*100+"%";x.style.background=palette[i%palette.length];x.style.animationDelay=Math.random()*500+"ms";x.style.setProperty("--drift",(Math.random()-.5)*250+"px");c.append(x)}setTimeout(()=>c.replaceChildren(),3200)}
-function branding(){ $("brandInput").value=state.brand;$("brandingDialog").showModal() }$("brandingBtn").onclick=branding;$("saveBranding").onclick=()=>{state.brand=$("brandInput").value.trim()||"Hero Lucky Draw";save();render();$("brandingDialog").close();notify("Branding updated")};
+function branding(){ $("brandInput").value=state.brand;$("brandingDialog").showModal() }$("saveBranding").onclick=()=>{state.brand=$("brandInput").value.trim()||"Hero Lucky Draw";save();render();$("brandingDialog").close();notify("Branding updated")};
 function imageLoader(input,key){input.onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;if(!file.type.startsWith("image/")){notify("Please select an image.");return}if(file.size>15*1024*1024){notify("Please choose an image below 15 MB.");return}try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data});const max=key==="logo"?650:1100,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),cn=document.createElement("canvas");cn.width=Math.max(1,Math.round(img.naturalWidth*scale));cn.height=Math.max(1,Math.round(img.naturalHeight*scale));cn.getContext("2d").drawImage(img,0,0,cn.width,cn.height);state[key]=cn.toDataURL("image/webp",.86);save();renderBrand();notify("Image updated")}catch(e){notify("Could not load image. Try PNG or JPG.")}}}imageLoader($("logoFile"),"logo");$("logoUploadBtn").onclick=()=>$("logoFile").click();$("logoRemoveBtn").onclick=()=>{state.logo="";save();renderBrand();notify("Default logo restored")};
 for(const b of document.querySelectorAll("[data-close]"))b.onclick=()=>$(b.dataset.close).close();
-function setPresentation(on){present=on;$("app").classList.toggle("present",on);$("presentBtn").textContent=on?"Exit presentation":"⛶ Presentation"}$("presentBtn").onclick=async()=>{if(present){setPresentation(false);if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){} }else{setPresentation(true);if(document.documentElement.requestFullscreen)try{await document.documentElement.requestFullscreen()}catch(e){}}};document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&present)setPresentation(false)});
+function setFullScreen(on){present=on;$("app").classList.toggle("present",on);$("presentBtn").textContent=on?"Exit Full Screen":"⛶ Full Screen"}$("presentBtn").onclick=async()=>{if(present){setFullScreen(false);if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){}}else{setFullScreen(true);try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){/* fullscreen blocked: LED layout stays as fallback */}}};document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&present)setFullScreen(false)});document.addEventListener("webkitfullscreenchange",()=>{if(!document.webkitFullscreenElement&&present)setFullScreen(false)});
 $("clearHistory").onclick=()=>{if(!spinning&&confirm("Clear all draw history? Previous winners will become eligible again.")){state.history=[];rotation=0;save();render()}};
 $("exportBtn").onclick=()=>{const csv=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const lines=[["ID","Name","CNIC (masked)","Mobile (masked)","Source","Prize","Draw time"],...state.history.map(w=>[w.entryId||"",w.name,maskCnic(w.cnic),maskMobile(w.phone),w.source||"",/i\s*phone/i.test(w.prize||"")?"Hero Lucky Draw":w.prize,w.time])].map(row=>row.map(csv).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob(["\uFEFF"+lines],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="giveaway-winners.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();
