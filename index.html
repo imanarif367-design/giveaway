@@ -901,6 +901,19 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 .shell.present .popper{width:6vh;height:14vh}
 .shell.present .popper-left{left:-13vh}.shell.present .popper-right{right:-13vh}
 @media(max-width:1100px){.popper{display:none}}
+
+/* ===== Logos in normal view only, hidden in Full Screen ===== */
+.header{justify-content:space-between!important;align-items:center!important}
+.brand{display:flex!important;align-items:center;gap:18px;overflow:visible}
+.hero-logo{display:block!important;height:64px;width:auto;max-width:190px;object-fit:contain;flex:none}
+.logo{display:block!important;background:transparent!important;box-shadow:none!important;padding:0!important;width:104px!important;height:76px!important;position:relative;overflow:visible!important;flex:none}
+.logo img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;background:transparent!important}
+.logo .logo-mark{clip-path:inset(0 0 28.5% 0)}
+.logo .logo-word{filter:brightness(0);clip-path:inset(71.5% 0 0 0)}
+.shell.present .brand,.shell.present .hero-logo,.shell.present .logo{display:none!important}
+.shell.present .header{justify-content:flex-end!important}
+.wheel-status:empty{display:none!important}
+@media(max-width:680px){.hero-logo{height:46px;max-width:130px}.logo{width:82px!important;height:60px!important}.brand{gap:12px}}
 </style>
 </head>
 <body>
@@ -921,11 +934,11 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 <i class="star" style="bottom:16%;left:6%"></i>
 </div>
 <div class="shell" id="app">
-<header class="header"><div class="head-actions"><button id="changeSheetBtn" class="pill-btn" type="button">Change Excel sheet</button><button id="presentBtn" class="pill-btn">⛶ Full Screen</button></div></header>
+<header class="header"><div class="brand"><img class="hero-logo" src="hero-logo.svg" alt="Hero"><div class="logo" aria-label="Cleansol"><img class="logo-mark" src="cleansol-logo.png" alt=""><img class="logo-word" src="cleansol-logo.png" alt="Cleansol"></div></div><div class="head-actions"><button id="changeSheetBtn" class="pill-btn" type="button">Change Excel sheet</button><button id="presentBtn" class="pill-btn">⛶ Full Screen</button></div></header>
 <section class="mainhead"><div><h1>Lucky <span>Draw</span></h1><div class="spin-wheel-text">Spin the wheel</div><p>Every entry an equal chance to win</p></div></section>
 <main class="dashboard">
 
-<section class="panel wheel-panel"><div class="panelhead wheel-status-row"><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">NAME AT POINTER</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex" hidden></span></div><div class="wheel-area"><div class="popper popper-left" aria-hidden="true"><i></i></div><div class="popper popper-right" aria-hidden="true"><i></i></div><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin the wheel</button></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
+<section class="panel wheel-panel"><div class="panelhead wheel-status-row"><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">Winner Name</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex" hidden></span></div><div class="wheel-area"><div class="popper popper-left" aria-hidden="true"><i></i></div><div class="popper popper-right" aria-hidden="true"><i></i></div><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin the wheel</button></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
 <section class="panel entries"><div class="panelhead"><h2>Participants</h2></div><button class="import-launch" id="importExcelBtn" type="button"><span class="import-mark">⇧</span><span><strong>Import Excel or CSV</strong><small>Upload your participant list (.xlsx, .csv)</small></span></button><div class="divider"></div><div class="list-head"><b>Entry list</b><div class="list-actions"><button class="ghost small" id="shuffleBtn">Shuffle</button><button class="ghost small danger" id="clearBtn">Clear</button></div></div><input id="searchInput" type="search" placeholder="Search participants" aria-label="Search participants"><div class="participant-table-wrap"><table class="participant-table"><thead><tr><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th><th></th></tr></thead><tbody id="personList"></tbody></table></div><p class="helper">CNIC and mobile are masked — only the last digits are shown. Full details stay in this browser.</p><div class="divider"></div><label class="toggle"><input id="excludeWinners" type="checkbox" checked> Exclude winners from future spins</label><div class="countnote" id="savedNote">Saved on this browser</div></section>
 </main>
 <section class="panel history-panel"><div class="history-head"><h2>Winner Name <span class="count" id="historyCount">0</span></h2><div class="list-actions"><button class="ghost small" id="exportBtn" disabled>Export winners</button><button class="ghost small danger" id="clearHistory" disabled>Clear history</button></div></div><div class="history-list" id="historyList"><span class="helper">Winners will appear here after each spin.</span></div></section>
@@ -1009,9 +1022,9 @@ function render(displayEntries=eligible(),winnerSelected=false){
   
   $("excludeWinners").checked=state.exclude;
   $("app").classList.toggle("spinning",spinning);
-  $("wheelStatus").textContent=spinning?"Drawing winner…":winnerSelected?"Winner selected":n?"Ready to spin":"Waiting for entries";
+  $("wheelStatus").textContent=spinning?"Drawing winner…":winnerSelected?"Winner selected":n?"":"Waiting for entries";
   $("wheelHelp").textContent=spinning?"Watch the name at the pointer. Every eligible entry has an equal chance.":winnerSelected?"Winner selected. Close the result to prepare the next draw.":n?"Every slice represents one entry. Read the name at the pointer above the wheel.":"Add participants to start your giveaway.";
-  $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"NAME AT POINTER";$("liveEntry").dataset.winner=String(winnerSelected);
+  $("liveLabel").textContent=winnerSelected?"WINNING ENTRY":"Winner Name";$("liveEntry").dataset.winner=String(winnerSelected);
   $("hubLabel").textContent=spinning?"DRAWING":winnerSelected?"WINNER":"SPIN";
   $("hubTime").hidden=!spinning;
   $("spinBtn").textContent=spinning?"Drawing winner…":"Spin the wheel";
