@@ -522,6 +522,21 @@ dialog .ghost:hover:not(:disabled){background:#253885!important;color:#fff!impor
 dialog .primary{background:linear-gradient(135deg,#ff9a45,#f68121)!important;border-color:#f68121!important;color:#fff!important;font-weight:850}
 dialog .primary:hover:not(:disabled){background:linear-gradient(135deg,#3a4fa3,#253885)!important;border-color:#253885!important}
 .import-dialog .import-preview{background:#fff!important;border:2px solid #f0c48a!important;color:#253885!important}
+
+/* ===== DEFINITIVE dialog fix (ID-scoped, last in cascade) ===== */
+:root{color-scheme:light!important}
+#importDialog,#editDialog,#brandingDialog{background:linear-gradient(165deg,#fffdf8,#faf1e5 60%,#ffe3c2)!important;background-color:#faf1e5!important;color:#253885!important;border:3px solid #f68121!important;border-top:8px solid #253885!important;color-scheme:light!important}
+#importDialog .panelhead h2,#importDialog h2,#importDialog h3,#editDialog h2,#brandingDialog h2{color:#253885!important}
+#importDialog .formlabel,#importDialog label,#importDialog .toggle,#editDialog .formlabel,#editDialog label,#brandingDialog .formlabel,#brandingDialog label{color:#253885!important;font-weight:700!important}
+#importDialog .helper,#editDialog .helper,#brandingDialog .helper{color:#5a4a2f!important}
+#importDialog select,#editDialog select,#brandingDialog select,#importDialog input:not([type=checkbox]),#editDialog input:not([type=checkbox]),#brandingDialog input:not([type=checkbox]),#importDialog textarea,#editDialog textarea,#brandingDialog textarea{background:#ffffff!important;background-color:#ffffff!important;color:#253885!important;border:2px solid #f68121!important;border-radius:12px!important;color-scheme:light!important;-webkit-text-fill-color:#253885!important;opacity:1!important}
+#importDialog select option,#editDialog select option,#brandingDialog select option{background:#ffffff!important;color:#253885!important}
+#importDialog select:focus,#editDialog input:focus,#brandingDialog input:focus{border-color:#253885!important;box-shadow:0 0 0 3px rgba(246,129,33,.35)!important;outline:none!important}
+#importDialog input[type=checkbox]{accent-color:#f68121!important}
+#importDialog .import-preview{background:#ffffff!important;color:#253885!important;border:2px solid #f0c48a!important}
+#importDialog .iconbtn,#editDialog .iconbtn,#brandingDialog .iconbtn{background:#253885!important;color:#ffffff!important}
+#importDialog .ghost{background:#ffffff!important;color:#253885!important;border:2px solid #253885!important}
+#importDialog .primary{background:linear-gradient(135deg,#ff9a45,#f68121)!important;color:#ffffff!important;border-color:#f68121!important}
 </style>
 </head>
 <body>
