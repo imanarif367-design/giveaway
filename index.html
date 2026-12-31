@@ -885,6 +885,22 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 .shell.present .wheel-help-large,.shell.present .winner-latest{display:none!important}
 @media(max-width:680px){.mainhead h1{font-size:clamp(40px,13vw,58px)!important}.wheel-area{width:min(94vw,520px)!important}.dashboard .entries{padding:14px 12px}}
 @media(max-width:900px){.shell.present{height:auto;max-height:none;overflow:visible}.shell.present .wheel-area{width:min(92vw,520px)!important}}
+
+/* ===== Reference layout direction, campaign colors: pill buttons, poppers, red pointer ===== */
+.head-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.pill-btn{background:#fffaf1!important;color:#253885!important;border:2px solid #253885!important;border-radius:999px!important;padding:8px 16px!important;font-weight:750;font-size:14px;box-shadow:0 4px 14px rgba(37,56,133,.15)}
+.pill-btn:hover:not(:disabled){background:#253885!important;color:#fff!important}
+.pointer{background:#c0392b!important}
+.spinmain{border-radius:999px!important}
+.popper{position:absolute;bottom:-4%;width:64px;height:150px;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(138,90,43,.30))}
+.popper:before{content:"";position:absolute;inset:0;clip-path:polygon(18% 0,82% 0,56% 100%,44% 100%);background:repeating-linear-gradient(155deg,#c0392b 0 18px,#fffaf1 18px 36px,#f3e2c7 36px 54px);border-radius:8px}
+.popper:after{content:"✦ ● ✦";position:absolute;top:-34px;left:50%;transform:translateX(-50%);color:#f47b23;font-size:17px;white-space:nowrap;letter-spacing:3px}
+.popper i{position:absolute;top:-8px;left:12%;width:76%;height:20px;border-radius:50%;background:#253885;z-index:1}
+.popper-left{left:-120px;transform:rotate(24deg)}
+.popper-right{right:-120px;transform:rotate(-24deg)}
+.shell.present .popper{width:6vh;height:14vh}
+.shell.present .popper-left{left:-13vh}.shell.present .popper-right{right:-13vh}
+@media(max-width:1100px){.popper{display:none}}
 </style>
 </head>
 <body>
@@ -905,11 +921,11 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 <i class="star" style="bottom:16%;left:6%"></i>
 </div>
 <div class="shell" id="app">
-<header class="header"><div class="head-actions"><button id="presentBtn">⛶ Full Screen</button></div></header>
+<header class="header"><div class="head-actions"><button id="changeSheetBtn" class="pill-btn" type="button">Change Excel sheet</button><button id="presentBtn" class="pill-btn">⛶ Full Screen</button></div></header>
 <section class="mainhead"><div><h1>Lucky <span>Draw</span></h1><div class="spin-wheel-text">Spin the wheel</div><p>Every entry an equal chance to win</p></div></section>
 <main class="dashboard">
 
-<section class="panel wheel-panel"><div class="panelhead wheel-status-row"><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">NAME AT POINTER</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex" hidden></span></div><div class="wheel-area"><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin to draw winner</button></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
+<section class="panel wheel-panel"><div class="panelhead wheel-status-row"><span class="wheel-status" id="wheelStatus">Waiting for entries</span></div><div class="live-entry" id="liveEntry" data-winner="false"><div class="live-text"><span class="live-label" id="liveLabel">NAME AT POINTER</span><strong class="live-name" id="liveName">Add participants</strong></div><span class="live-index" id="liveIndex" hidden></span></div><div class="wheel-area"><div class="popper popper-left" aria-hidden="true"><i></i></div><div class="popper popper-right" aria-hidden="true"><i></i></div><div class="wheel-ring"><canvas id="wheel" width="2200" height="2200" aria-label="Participant prize wheel"></canvas></div><div class="pointer" aria-hidden="true"></div><button class="hub" id="hubSpin" disabled aria-label="Spin the wheel"><span><span class="hub-label" id="hubLabel">SPIN</span><span class="hub-time" id="hubTime" hidden></span></span></button></div><div class="wheel-footer"><button id="spinBtn" class="primary spinmain" disabled>Spin the wheel</button></div><div class="spin-settings"><label for="spinDuration">Spin duration</label><input id="spinDuration" type="range" min="5" max="30" step="1" value="15" aria-describedby="durationValue"><output class="duration-value" id="durationValue" for="spinDuration">15 sec</output><div class="duration-scale"><span>5 sec</span><span>10 sec</span><span>15 sec</span><span>30 sec</span></div></div><p id="wheelHelp" class="below-wheel wheel-help-large">Add participants to start your giveaway.</p><div class="winner-latest" id="latestWinner"><b>Latest winner</b><div id="latestName"></div></div></section>
 <section class="panel entries"><div class="panelhead"><h2>Participants</h2></div><button class="import-launch" id="importExcelBtn" type="button"><span class="import-mark">⇧</span><span><strong>Import Excel or CSV</strong><small>Upload your participant list (.xlsx, .csv)</small></span></button><div class="divider"></div><div class="list-head"><b>Entry list</b><div class="list-actions"><button class="ghost small" id="shuffleBtn">Shuffle</button><button class="ghost small danger" id="clearBtn">Clear</button></div></div><input id="searchInput" type="search" placeholder="Search participants" aria-label="Search participants"><div class="participant-table-wrap"><table class="participant-table"><thead><tr><th>Sr No.</th><th>ID</th><th>Customer Name</th><th>CNIC Number</th><th>Mobile / User ID</th><th>Source</th><th></th></tr></thead><tbody id="personList"></tbody></table></div><p class="helper">CNIC and mobile are masked — only the last digits are shown. Full details stay in this browser.</p><div class="divider"></div><label class="toggle"><input id="excludeWinners" type="checkbox" checked> Exclude winners from future spins</label><div class="countnote" id="savedNote">Saved on this browser</div></section>
 </main>
 <section class="panel history-panel"><div class="history-head"><h2>Draw history <span class="count" id="historyCount">0</span></h2><div class="list-actions"><button class="ghost small" id="exportBtn" disabled>Export winners</button><button class="ghost small danger" id="clearHistory" disabled>Clear history</button></div></div><div class="history-list" id="historyList"><span class="helper">Winners will appear here after each spin.</span></div></section>
@@ -927,7 +943,7 @@ input::placeholder,textarea::placeholder{color:#8a5a2b!important;opacity:.85}
 <div id="toast" class="toast" role="status" hidden></div><div class="confetti" id="confetti"></div>
 <script src="excel-import.js"></script>
 <script>
-"use strict";const $=id=>document.getElementById(id),storageKey="lets-neon-draw-v1",palette=["#253885","#f47b23","#faf1e5","#3a4fa3","#e06f14","#1b2a66","#f5e3c8","#f47b23"],TAU=2*Math.PI;let state={people:[],history:[],brand:"Hero Lucky Draw",prize:"",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)||/^cleansol$/i.test(state.brand)){state.brand="Hero Lucky Draw"}if(/i\s*phone/i.test(state.prize||"")){state.prize="Hero Lucky Draw"}state.history=state.history.map(w=>/i\s*phone/i.test(w.prize||"")?{...w,prize:"Hero Lucky Draw"}:w)}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
+"use strict";const $=id=>document.getElementById(id),storageKey="lets-neon-draw-v1",palette=["#f3e2c7","#ffffff","#c0392b","#f7ead2","#fffaf1","#a93226"],TAU=2*Math.PI;let state={people:[],history:[],brand:"Hero Lucky Draw",prize:"",logo:"",prizeImage:"",exclude:true,spinSeconds:15,ineligible:[],sheetKey:""};try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.people)&&Array.isArray(v.history)){state={...state,...v};if(/^let[’']?s neon$/i.test(state.brand)||/^cleansol$/i.test(state.brand)){state.brand="Hero Lucky Draw"}if(/i\s*phone/i.test(state.prize||"")){state.prize="Hero Lucky Draw"}state.history=state.history.map(w=>/i\s*phone/i.test(w.prize||"")?{...w,prize:"Hero Lucky Draw"}:w)}}catch(e){}state.spinSeconds=validDuration(state.spinSeconds);let rotation=0,spinning=false,editingId=null,toastTimer,activeWinner=null,present=false;const canvas=$("wheel"),ctx=canvas.getContext("2d");let paintedEntries=null,shownIndex=-1,lastNameUpdate=-Infinity,lastCountdown=-1;const LABEL_LIMIT=110;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));$("savedNote").textContent="Saved on this browser"}catch(e){$("savedNote").textContent="Storage full — changes may not survive reload";notify("Browser storage is full. Export winners before closing.")}}
 function notify(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
 function eligible(){const won=new Set(state.history.map(v=>v.id)),bad=new Set(state.ineligible||[]);return state.people.filter(p=>!won.has(p.id)&&!bad.has(p.id))}
@@ -948,14 +964,14 @@ function paintWheel(people){
   for(let i=0;i<n;i++){
     const a=-Math.PI/2+i*step,b=a+step;
     ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,a,b);ctx.closePath();
-    ctx.fillStyle=preview?["#253885","#f47b23","#faf1e5","#3a4fa3"][i%4]:palette[i%palette.length];ctx.fill();
+    ctx.fillStyle=preview?["#f3e2c7","#ffffff","#c0392b","#f7ead2"][i%4]:palette[i%palette.length];ctx.fill();
     // Avoid dense dark outlines swallowing the small slices.
     if(n<=250){ctx.lineWidth=Math.max(1,Math.min(5,TAU*r/n/13));ctx.strokeStyle="#faf1e5";ctx.stroke()}
     if(!preview&&n<=LABEL_LIMIT){
       const mid=a+step/2;let label=people[i].name;ctx.save();ctx.rotate(mid);
       ctx.textAlign="right";ctx.textBaseline="middle";
       const font=Math.max(17,Math.min(94,TAU*r*.72/n*.68));ctx.font="800 "+font+"px system-ui,sans-serif";
-      ctx.fillStyle=[2,6].includes(i%palette.length)?"#253885":"#ffffff";
+      ctx.fillStyle=(i%palette.length===2||i%palette.length===5)?"#ffffff":"#253885";
       const maxW=r*.69,original=label;
       while(label.length>1&&ctx.measureText(label+(label===original?"":"…")).width>maxW)label=label.slice(0,-1);
       if(label!==original)label+="…";ctx.fillText(label,r-34,0);ctx.restore()
@@ -1001,7 +1017,7 @@ function render(displayEntries=eligible(),winnerSelected=false){
   $("spinBtn").textContent=spinning?"Drawing winner…":"Spin to draw winner";
   for(const id of ["spinBtn","hubSpin"])$(id).disabled=spinning||winnerSelected||!n;
   for(const id of ["shuffleBtn","clearBtn"])$(id).disabled=spinning||!state.people.length;
-  for(const id of ["importExcelBtn","excludeWinners","spinDuration"])$(id).disabled=spinning;
+  for(const id of ["importExcelBtn","changeSheetBtn","excludeWinners","spinDuration"])$(id).disabled=spinning;
   
   renderDuration();draw(displayEntries,rotation,true)
 }
@@ -1036,7 +1052,7 @@ if(rows.length>8){const more=document.createElement("p");more.className="helper"
 async function loadSheet(index){const token=++loadToken,workbook=importWorkbook;$("confirmImport").disabled=true;$("importPreview").textContent="Reading worksheet…";try{const rows=await workbook.getRows(index);if(token!==loadToken||workbook!==importWorkbook)return;importRows=rows;$("firstHeader").checked=(rows[0]||[]).some(v=>[nameHead,emailHead,phoneHead,idHead,cnicHead,sourceHead].some(re=>re.test(normHead(v))));autoColumns()}catch(err){if(token===loadToken){$("importPreview").textContent=err.message;notify(err.message)}}}
 $("sheetSelect").onchange=e=>loadSheet(Number(e.target.value));$("firstHeader").onchange=autoColumns;for(const id of ["idCol","nameCol","cnicCol","phoneCol","sourceCol","emailCol"])$(id).onchange=updateImportPreview;
 $("confirmImport").onclick=()=>{const rows=mappedRows();if(rows.length&&!spinning){state.sheetKey=rows.length+"|"+(rows[0].entryId||rows[0].name)+"|"+(rows.at(-1).entryId||rows.at(-1).name);addPeople(rows,$("skipDuplicates").checked,true);$("importDialog").close()}};
-$("importExcelBtn").onclick=()=>$("csvFile").click();
+$("importExcelBtn").onclick=()=>$("csvFile").click();$("changeSheetBtn").onclick=()=>$("csvFile").click();
 $("csvFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||spinning)return;const ext=f.name.split(".").pop().toLowerCase();if(ext==="xls"){notify("Please save older .xls workbooks as .xlsx, then upload.");return}try{notify("Reading "+f.name+"…");let wb;if(ext==="xlsx"||ext==="xlsm"){wb=await ExcelImport.readExcel(f)}else {const rows=parseDelimited(await f.text());wb={sheets:["Participant list"],getRows:async()=>rows}}importWorkbook=wb;$("importFilename").textContent=f.name;$("sheetSelect").replaceChildren();wb.sheets.forEach((name,i)=>selectOption($("sheetSelect"),i,name));$("skipDuplicates").checked=true;$("importDialog").showModal();await loadSheet(0)}catch(err){notify(err.message||"Could not read this file.")}};
 $("searchInput").oninput=renderList;$("shuffleBtn").onclick=()=>{if(spinning)return;for(let i=state.people.length-1;i>0;i--){const j=randomIndex(i+1);[state.people[i],state.people[j]]=[state.people[j],state.people[i]]}rotation=0;save();render();notify("Entries shuffled")};$("clearBtn").onclick=()=>{if(!spinning&&confirm("Remove all participants? Draw history will be kept.")){state.people=[];rotation=0;save();render()}};$("excludeWinners").onchange=e=>{if(spinning)return;state.exclude=e.target.checked;rotation=0;save();render()};
 function editPerson(p){if(spinning)return;editingId=p.id;$("editName").value=p.name;$("editEmail").value=p.email;$("editPhone").value=p.phone;$("editDialog").showModal()}
